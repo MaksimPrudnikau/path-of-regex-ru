@@ -2,6 +2,7 @@ import { createSignal, Show } from "solid-js";
 
 type Props = {
   onImport: (text: string) => boolean;
+  placeholder?: string;
 };
 
 export function RegexImport(props: Props) {
@@ -28,7 +29,7 @@ export function RegexImport(props: Props) {
           event.preventDefault();
           importText(event.clipboardData?.getData("text") ?? "");
         }}
-        placeholder="Вставьте готовую строку поиска, и карточки подберутся сами"
+        placeholder={props.placeholder ?? "Вставьте готовую строку поиска, и карточки подберутся сами"}
         type="text"
       />
       <Show when={isFailed()}>

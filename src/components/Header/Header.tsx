@@ -15,9 +15,7 @@ export function Header() {
         </A>
       </h1>
       <div class={`flex gap-3 flex-wrap`}>
-        <Tab disabled icon={"vendors"}>
-          Торговцы
-        </Tab>
+        <Tab icon={"vendors"}>Торговцы</Tab>
         <Tab icon={"maps"}>Карты</Tab>
         <Tab disabled icon={"items"}>
           Предметы

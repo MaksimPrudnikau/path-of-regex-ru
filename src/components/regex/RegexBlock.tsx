@@ -12,6 +12,7 @@ type Props = ParentProps<{
   maxLength?: number;
   controls?: JSXElement;
   onImport?: (text: string) => boolean;
+  importPlaceholder?: string;
   class?: string;
 }>;
 
@@ -49,7 +50,7 @@ export function RegexBlock(props: Props) {
           </button>
           {props.controls}
         </div>
-        <Show when={props.onImport}>{(onImport) => <RegexImport onImport={onImport()} />}</Show>
+        <Show when={props.onImport}>{(onImport) => <RegexImport onImport={onImport()} placeholder={props.importPlaceholder} />}</Show>
         {props.children}
       </div>
     </section>

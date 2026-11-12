@@ -36,7 +36,10 @@
     "fragments:fetch": "tsx scripts/fragments/fetch-poedb.mjs",
     "fragments:prices": "tsx scripts/fragments/prices.ts",
     "fragments:check": "node scripts/fragments/check.mjs",
-    "fragments:simulate": "tsx scripts/fragments/simulate.ts"
+    "fragments:simulate": "tsx scripts/fragments/simulate.ts",
+    "vendors:fetch": "node scripts/vendors/fetch-poedb.mjs",
+    "vendors:check": "node scripts/vendors/check.mjs",
+    "vendors:simulate": "tsx scripts/vendors/simulate.ts"
   },
   "type": "module",
   "engines": {
