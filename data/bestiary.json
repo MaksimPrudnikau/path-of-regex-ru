@@ -134,7 +134,7 @@
    "name": "Дикая щетинистая матрона",
    "color": "red",
    "id": "Wild_Bristle_Matron",
-   "regex": "рона"
+   "regex": "ниста"
   },
   {
    "family": "Леса",
@@ -214,7 +214,7 @@
    "name": "Подземная гончая Фаррул",
    "color": "red",
    "id": "Farric_Pit_Hound",
-   "regex": "емная гон"
+   "regex": "емна"
   },
   {
    "family": "Леса",
@@ -411,6 +411,14 @@
   {
    "family": "Глубины",
    "group": "Головоногие",
+   "name": "Амброзия, дочь Мервейл",
+   "color": "yellow",
+   "id": "Ambrosia,_Daughter_of_Merveil",
+   "regex": "Амбр"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
    "name": "Безучастный смотритель",
    "color": "yellow",
    "id": "Soulless_Watcher",
@@ -447,14 +455,6 @@
    "color": "yellow",
    "id": "Granite_Eater",
    "regex": "нитн"
-  },
-  {
-   "family": "Глубины",
-   "group": "Головоногие",
-   "name": "Дочь Мервейл",
-   "color": "yellow",
-   "id": "Merveil's_Daughter",
-   "regex": "очь Мер"
   },
   {
    "family": "Глубины",
@@ -546,11 +546,19 @@
   },
   {
    "family": "Глубины",
-   "group": "Ракообразные",
-   "name": "Королева улья",
+   "group": "Земноводные",
+   "name": "Кусака",
    "color": "yellow",
-   "id": "Mother_of_the_Hive",
-   "regex": "ева уль"
+   "id": "Spinesnap",
+   "regex": "^Кусака$"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Ледяной панцирь",
+   "color": "yellow",
+   "id": "Shivershell",
+   "regex": "Ледя"
   },
   {
    "family": "Глубины",
@@ -586,11 +594,11 @@
   },
   {
    "family": "Глубины",
-   "group": "Земноводные",
-   "name": "Мутировавший квакун",
+   "group": "Головоногие",
+   "name": "Мутировавший смотритель",
    "color": "yellow",
-   "id": "Mutated_Croaker",
-   "regex": "ший ква"
+   "id": "Mutated_Watcher",
+   "regex": "авший смо"
   },
   {
    "family": "Глубины",
@@ -607,6 +615,22 @@
    "color": "yellow",
    "id": "Obsidian_Eater",
    "regex": "Обси"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Порождение пророчества",
+   "color": "yellow",
+   "id": "Foreseen_Spawn",
+   "regex": "ние про"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Порождение рая",
+   "color": "yellow",
+   "id": "Genesis_Paradisae",
+   "regex": "ние рая"
   },
   {
    "family": "Глубины",
@@ -634,14 +658,6 @@
   },
   {
    "family": "Глубины",
-   "group": "Головоногие",
-   "name": "Рима, Греховодница из глубин",
-   "color": "yellow",
-   "id": "Rima,_Deep_Temptress",
-   "regex": "рехо"
-  },
-  {
-   "family": "Глубины",
    "group": "Ракообразные",
    "name": "Свирепый краб",
    "color": "yellow",
@@ -663,6 +679,14 @@
    "color": "yellow",
    "id": "Sulphurspawn",
    "regex": "Серно"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Сирена из пророчества",
+   "color": "yellow",
+   "id": "Fated_Siren",
+   "regex": "^Сире"
   },
   {
    "family": "Глубины",
@@ -715,10 +739,26 @@
   {
    "family": "Глубины",
    "group": "Головоногие",
+   "name": "Царевна выводка",
+   "color": "yellow",
+   "id": "Brood_Princess",
+   "regex": "Царе"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
    "name": "Ядовитый выродок",
    "color": "yellow",
    "id": "Venomous_Spawn",
    "regex": "итый выр"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Ядовитый нечистотник",
+   "color": "yellow",
+   "id": "Toxic_Crawler",
+   "regex": "тый неч"
   },
   {
    "family": "Леса",
@@ -811,26 +851,18 @@
   {
    "family": "Леса",
    "group": "Медвежьи",
-   "name": "Верхолаз",
+   "name": "Великие белые кости",
    "color": "yellow",
-   "id": "Tunnelfiend",
-   "regex": "^Верх"
+   "id": "The_Great_White_Bones",
+   "regex": "икие"
   },
   {
    "family": "Леса",
-   "group": "Приматы",
-   "name": "Вожак адских обезьян",
+   "group": "Медвежьи",
+   "name": "Великий белый зверь",
    "color": "yellow",
-   "id": "Stygian_Silverback",
-   "regex": "дских"
-  },
-  {
-   "family": "Леса",
-   "group": "Приматы",
-   "name": "Вожак доисторических обезьян",
-   "color": "yellow",
-   "id": "Aboriginal_Chieftain",
-   "regex": "еских"
+   "id": "The_Great_White_Beast",
+   "regex": "кий бел"
   },
   {
    "family": "Леса",
@@ -1002,6 +1034,22 @@
   },
   {
    "family": "Леса",
+   "group": "Медвежьи",
+   "name": "К'уру",
+   "color": "yellow",
+   "id": "Q'uru",
+   "regex": "К'ур"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Камнеспин",
+   "color": "yellow",
+   "id": "Boulderback",
+   "regex": "мнес"
+  },
+  {
+   "family": "Леса",
    "group": "Приматы",
    "name": "Козерог",
    "color": "yellow",
@@ -1019,10 +1067,10 @@
   {
    "family": "Леса",
    "group": "Приматы",
-   "name": "Козерог-топтун",
+   "name": "Кону, Гонитель ветров",
    "color": "yellow",
-   "id": "Goatman_Stomper",
-   "regex": "ог-т"
+   "id": "Konu,_Maker_of_Wind",
+   "regex": "Кону"
   },
   {
    "family": "Леса",
@@ -1051,10 +1099,26 @@
   {
    "family": "Леса",
    "group": "Приматы",
+   "name": "Кровавый погонщик",
+   "color": "yellow",
+   "id": "Blood_Morpher",
+   "regex": "вый пог"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
    "name": "Кровавый примат",
    "color": "yellow",
    "id": "Blood_Ape",
    "regex": "^Кровавый прим"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Кровавый усыпитель",
+   "color": "yellow",
+   "id": "Blood_Stasis_",
+   "regex": "усып"
   },
   {
    "family": "Леса",
@@ -1115,6 +1179,14 @@
   {
    "family": "Леса",
    "group": "Кошачьи",
+   "name": "Мутировавший жарошкур",
+   "color": "yellow",
+   "id": "Mutated_Flamebeast",
+   "regex": "авший жар"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
    "name": "Огненный адский лев",
    "color": "yellow",
    "id": "Flame_Hellion",
@@ -1127,6 +1199,14 @@
    "color": "yellow",
    "id": "Fury_Hound",
    "regex": "ный пёс"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Остов заражённого зверя",
+   "color": "yellow",
+   "id": "Risen_Infested_Beast",
+   "regex": "ённог"
   },
   {
    "family": "Леса",
@@ -1158,7 +1238,7 @@
    "name": "Пленённый адский лев",
    "color": "yellow",
    "id": "Shackled_Hellion",
-   "regex": "ленё"
+   "regex": "Пленё"
   },
   {
    "family": "Леса",
@@ -1178,30 +1258,6 @@
   },
   {
    "family": "Леса",
-   "group": "Приматы",
-   "name": "Примитивный примат",
-   "color": "yellow",
-   "id": "Primitive_Ape",
-   "regex": "рими"
-  },
-  {
-   "family": "Леса",
-   "group": "Приматы",
-   "name": "Пусточереп, Послушный переносчик",
-   "color": "yellow",
-   "id": "Hollowskull,_the_Willing_Host",
-   "regex": "точе"
-  },
-  {
-   "family": "Леса",
-   "group": "Псовые",
-   "name": "Северный волк",
-   "color": "yellow",
-   "id": "Arctic_Wolf",
-   "regex": "Севе"
-  },
-  {
-   "family": "Леса",
    "group": "Псовые",
    "name": "Снежный волк",
    "color": "yellow",
@@ -1211,10 +1267,18 @@
   {
    "family": "Леса",
    "group": "Приматы",
-   "name": "Фавн",
+   "name": "Страж кургана",
    "color": "yellow",
-   "id": "The_Faun",
-   "regex": "Фавн"
+   "id": "Guardian_of_the_Mound",
+   "regex": "кург"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Тиранурсус Максимус",
+   "color": "yellow",
+   "id": "Tyrannursus_Maximus",
+   "regex": "Тира"
   },
   {
    "family": "Леса",
@@ -1242,11 +1306,35 @@
   },
   {
    "family": "Леса",
+   "group": "Необычные",
+   "name": "Чертополох",
+   "color": "yellow",
+   "id": "Thistlesage",
+   "regex": "Черт"
+  },
+  {
+   "family": "Леса",
    "group": "Приматы",
    "name": "Шаман козерогов",
    "color": "yellow",
    "id": "Goatman_Shaman",
    "regex": "ман коз"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Шиак, Собиратель туч",
+   "color": "yellow",
+   "id": "Sheaq,_Maker_of_Floods",
+   "regex": "Шиак"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Шипастый страж",
+   "color": "yellow",
+   "id": "Bladeback_Guardian",
+   "regex": "стый стр"
   },
   {
    "family": "Леса",
@@ -1298,6 +1386,14 @@
   },
   {
    "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Василиск Каменноугольный Часовой-пандемоний",
+   "color": "yellow",
+   "id": "The_Basilisk",
+   "regex": "нноу"
+  },
+  {
+   "family": "Пески",
    "group": "Пернатые",
    "name": "Всеядный гриф",
    "color": "yellow",
@@ -1319,6 +1415,14 @@
    "color": "yellow",
    "id": "Rotting_Vulture",
    "regex": "щий гри"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Демон-задира",
+   "color": "yellow",
+   "id": "Rooster_Demon",
+   "regex": "он-з"
   },
   {
    "family": "Пески",
@@ -1351,14 +1455,6 @@
    "color": "yellow",
    "id": "Primordial_Rhoa",
    "regex": "кий роа"
-  },
-  {
-   "family": "Пески",
-   "group": "Пернатые",
-   "name": "Заражённый гриф",
-   "color": "yellow",
-   "id": "Infested_Vulture",
-   "regex": "нный гри"
   },
   {
    "family": "Пески",
@@ -1403,10 +1499,10 @@
   {
    "family": "Пески",
    "group": "Пернатые",
-   "name": "Илистый грязеспин",
+   "name": "Инти Кроваволунный",
    "color": "yellow",
-   "id": "Oozeback_Bloom",
-   "regex": "лист"
+   "id": "Inti_of_the_Blood_Moon",
+   "regex": "ваво"
   },
   {
    "family": "Пески",
@@ -1415,6 +1511,14 @@
    "color": "yellow",
    "id": "Corrupted_Rhoa",
    "regex": "кажённый роа"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Исковерканный ящер",
+   "color": "yellow",
+   "id": "Twisted_Chimeral",
+   "regex": "канны"
   },
   {
    "family": "Пески",
@@ -1442,6 +1546,14 @@
   },
   {
    "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Колючюй змей",
+   "color": "yellow",
+   "id": "Barb_Serpent",
+   "regex": "лючю"
+  },
+  {
+   "family": "Пески",
    "group": "Пернатые",
    "name": "Костяной роа",
    "color": "yellow",
@@ -1455,6 +1567,22 @@
    "color": "yellow",
    "id": "Glade_Mamba",
    "regex": "ной асп"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Мутировавший аспид",
+   "color": "yellow",
+   "id": "Mutated_Adder",
+   "regex": "ший асп"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Мутировавший роа",
+   "color": "yellow",
+   "id": "Mutated_Rhoa",
+   "regex": "ший роа"
   },
   {
    "family": "Пески",
@@ -1503,6 +1631,14 @@
    "color": "yellow",
    "id": "Sand_Serpent",
    "regex": "аный зме"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Райский вожак",
+   "color": "yellow",
+   "id": "Alpha_Paradisae",
+   "regex": "ский вож"
   },
   {
    "family": "Пески",
@@ -1569,20 +1705,12 @@
    "regex": "тый зме"
   },
   {
-   "family": "Пещеры",
-   "group": "Паукообразные",
-   "name": "Бала",
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Шипоносец",
    "color": "yellow",
-   "id": "Balah,_Duke",
-   "regex": "Бала"
-  },
-  {
-   "family": "Пещеры",
-   "group": "Паукообразные",
-   "name": "Бледная вдова",
-   "color": "yellow",
-   "id": "Pewterfang",
-   "regex": "едная вдо"
+   "id": "Thornrunner",
+   "regex": "ипон"
   },
   {
    "family": "Пещеры",
@@ -1599,14 +1727,6 @@
    "color": "yellow",
    "id": "Hybrid_Arachnid",
    "regex": "^Гибридный арахнид$"
-  },
-  {
-   "family": "Пещеры",
-   "group": "Насекомые",
-   "name": "Голодный паразит",
-   "color": "yellow",
-   "id": "Ravenous_Parasite",
-   "regex": "дный пар"
   },
   {
    "family": "Пещеры",
@@ -1667,6 +1787,14 @@
   {
    "family": "Пещеры",
    "group": "Паукообразные",
+   "name": "Зарывающийся птицеед",
+   "color": "yellow",
+   "id": "Buried_Tarantula",
+   "regex": "Зары"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
    "name": "Затянутый паутиной паук",
    "color": "yellow",
    "id": "Webbed_Spider",
@@ -1682,11 +1810,11 @@
   },
   {
    "family": "Пещеры",
-   "group": "Насекомые",
-   "name": "Квецеркси",
+   "group": "Паукообразные",
+   "name": "Лабиринтный паутинник",
    "color": "yellow",
-   "id": "Quetzerxi",
-   "regex": "Квец"
+   "id": "Maze_Webspinner",
+   "regex": "тный паут"
   },
   {
    "family": "Пещеры",
@@ -1703,6 +1831,14 @@
    "color": "yellow",
    "id": "Carrion_Queen",
    "regex": "Матк"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Мать роя",
+   "color": "yellow",
+   "id": "Mother_of_the_Swarm",
+   "regex": "ать роя"
   },
   {
    "family": "Пещеры",
@@ -1730,11 +1866,19 @@
   },
   {
    "family": "Пещеры",
-   "group": "Насекомые",
-   "name": "Мутировавший вожак",
+   "group": "Паукообразные",
+   "name": "Мрачный птицеед",
    "color": "yellow",
-   "id": "Mutated_Broodqueen",
-   "regex": "^Мутировавший вожак$"
+   "id": "Brooding_Tarantula",
+   "regex": "чный пти"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Отравленный арахнид",
+   "color": "yellow",
+   "id": "Diseased_Arachnid",
+   "regex": "травл"
   },
   {
    "family": "Пещеры",
@@ -1763,10 +1907,26 @@
   {
    "family": "Пещеры",
    "group": "Насекомые",
+   "name": "Песчаный быстроног",
+   "color": "yellow",
+   "id": "Sand_Skitterer",
+   "regex": "ный быс"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
    "name": "Песчаный прыгун",
    "color": "yellow",
    "id": "Sand_Leaper",
    "regex": "аный пры"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Песчаный скорпион",
+   "color": "yellow",
+   "id": "Sand_Scorpion",
+   "regex": "аный ско"
   },
   {
    "family": "Пещеры",
@@ -1835,6 +1995,14 @@
   {
    "family": "Пещеры",
    "group": "Насекомые",
+   "name": "Солнцеликая царица",
+   "color": "yellow",
+   "id": "The_Sunburst_Queen",
+   "regex": "нцел"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
    "name": "Сточник",
    "color": "yellow",
    "id": "Scum_Crawler",
@@ -1843,10 +2011,10 @@
   {
    "family": "Пещеры",
    "group": "Паукообразные",
-   "name": "Таящийся отравитель",
+   "name": "Таинственный пожиратель",
    "color": "yellow",
-   "id": "Lurking_Venom",
-   "regex": "аящийся отр"
+   "id": "Mystic_Devourer",
+   "regex": "Таин"
   },
   {
    "family": "Пещеры",
@@ -1863,6 +2031,14 @@
    "color": "yellow",
    "id": "Predatory_Scorpion",
    "regex": "щный ско"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Чёрная смерть",
+   "color": "yellow",
+   "id": "Black_Death",
+   "regex": "^Чёрная смерть$"
   },
   {
    "family": "Пещеры",
@@ -1890,6 +2066,14 @@
   },
   {
    "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Ядовитый паразит",
+   "color": "yellow",
+   "id": "Poisonous_Parasite",
+   "regex": "итый пар"
+  },
+  {
+   "family": "Пещеры",
    "group": "Паукообразные",
    "name": "Ядовитый паук",
    "color": "yellow",
@@ -1907,7 +2091,7 @@
  ],
  "recipes": [
   {
-   "any": 3,
+   "any": 0,
    "beasts": [
     "Saqawine_Rhoa"
    ],
@@ -1916,7 +2100,7 @@
    "title": "Шлем с 4 связанными гнёздами"
   },
   {
-   "any": 3,
+   "any": 0,
    "beasts": [
     "Craicic_Shield_Crab"
    ],
@@ -1925,600 +2109,17 @@
    "title": "Стопка из 4 сфер златокузнеца"
   },
   {
-   "any": 3,
-   "beasts": [
-    "Craicic_Sand_Spitter"
-   ],
-   "category": "Создать валюту",
-   "note": "",
-   "title": "Сфера соединения"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Saqawine_Chimeral"
-   ],
-   "category": "Создать валюту",
-   "note": "",
-   "title": "Случайную валюту в стопке из 10 штук"
-  },
-  {
-   "any": 2,
+   "any": 0,
    "beasts": [
     "Craicic_Sand_Spitter",
     "Craicic_Shield_Crab"
    ],
    "category": "Создать валюту",
    "note": "",
-   "title": "Стопка из 2 сфер сплетения"
+   "title": "Стопка из 2 сфер раскаяния"
   },
   {
-   "any": 2,
-   "beasts": [
-    "Farric_Frost_Hellion_Alpha",
-    "Farric_Gargantuan"
-   ],
-   "category": "Создать валюту",
-   "note": "",
-   "title": "Стопка из 3 сфер небытия"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Craicic_Savage_Crab"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Предмет"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Flame_Hellion_Alpha"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Кольцо"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Chieftain"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Амулет"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Ape"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Пояс"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Goatman"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Флакон"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Gargantuan"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Шлем"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Ursa"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Нательный доспех"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Saqawine_Retch"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Сапоги"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Fenumal_Widow"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Перчатки"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Craicic_Watcher"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Коготь или кинжал"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Saqawine_Cobra"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Булава или скипетр"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Fenumal_Devourer"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Щит или колчан"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Saqawine_Blood_Viper"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Меч или топор"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Fenumal_Queen"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Посох"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Goliath"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Лук"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Fenumal_Scrabbler"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Жезл"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Taurus"
-   ],
-   "category": "Создать уникальный предмет",
-   "note": "",
-   "title": "Карта"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Craicic_Squid"
-   ],
-   "category": "Преобразовать предмет",
-   "note": "Сохраняет собственные и добавленные свойства",
-   "title": "Изменить базовый тип талисмана"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Wild_Brambleback"
-   ],
-   "category": "Преобразовать предмет",
-   "note": "",
-   "title": "Добавляет 500 млн опыта исключительному камню поддержки"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Vivid_Vulture"
-   ],
-   "category": "Преобразовать предмет",
-   "note": "",
-   "title": "Меняет собственное синтезированное свойство на уникальном предмете"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Magma_Hound"
-   ],
-   "category": "Создать предмет",
-   "note": "",
-   "title": "Осквернённый камень с 23% качества"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Pit_Hound"
-   ],
-   "category": "Создать предмет",
-   "note": "",
-   "title": "Осквернённый камень 21 уровня"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Saqawine_Vulture"
-   ],
-   "category": "Создать предмет",
-   "note": "",
-   "title": "Редкий предмет с 6-ю соединёнными гнёздами"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Vivid_Abberarach"
-   ],
-   "category": "Создать предмет",
-   "note": "",
-   "title": "Карта хранителя Создателя, хранителя Древнего или Завоевателя"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Primal_Rhex_Matriarch"
-   ],
-   "category": "Создать предмет",
-   "note": "",
-   "title": "Уникальная карта Синтеза"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Primal_Crushclaw"
-   ],
-   "category": "Создать предмет",
-   "note": "",
-   "title": "Ценный скарабей"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Primal_Cystcaller"
-   ],
-   "category": "Создать предмет",
-   "note": "",
-   "title": "Карта кошмара"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Craicic_Croaker"
-   ],
-   "category": "Создать слепок",
-   "note": "",
-   "title": "волшебного предмета"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Fenumal_Plagued_Arachnid"
-   ],
-   "category": "Создать слепок",
-   "note": "",
-   "title": "редкого талисмана"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Craicic_Vassal"
-   ],
-   "category": "Осквернить карту",
-   "note": "",
-   "title": "чтобы получить собственное свойство"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Craicic_Vassal",
-    "Fenumal_Scorpion"
-   ],
-   "category": "Осквернить карту",
-   "note": "",
-   "title": "Дважды"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Frost_Hellion_Alpha"
-   ],
-   "category": "Расколоть свойство",
-   "note": "Не работает на расколотых предметах и предметах с влиянием",
-   "title": "на редком талисмане с как минимум 4 свойствами"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Lynx_Alpha"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "Работает только на редких предметах",
-   "title": "Добавить суффикс, удалить случайный префикс"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Wolf_Alpha"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "Работает только на редких предметах",
-   "title": "Добавить префикс, удалить случайный суффикс"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Fenumal_Devourer",
-    "Craicic_Maw"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "",
-   "title": "Добавляет свойство на предмет Создателя"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Saqawine_Blood_Viper",
-    "Craicic_Maw"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "",
-   "title": "Добавляет свойство на предмет Древнего"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Fenumal_Queen",
-    "Craicic_Maw"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "",
-   "title": "Добавляет свойство на предмет Избавительницы"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Craicic_Watcher",
-    "Craicic_Maw"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "",
-   "title": "Добавляет свойство на предмет Охотника"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Farric_Goliath",
-    "Craicic_Maw"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "",
-   "title": "Добавляет свойство на предмет Крестоносца"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Fenumal_Scrabbler",
-    "Craicic_Maw"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "",
-   "title": "Добавляет свойство на предмет Вождя"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Craicic_Savage_Crab",
-    "Saqawine_Cobra"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "Работает только на редких картах",
-   "title": "Добавляет свойство на редкую карту"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Wild_Bristle_Matron"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "",
-   "title": "Добавляет ремесленное мета-свойство на неуникальный предмет"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Wild_Hellion_Alpha"
-   ],
-   "category": "Изменить свойства на предмете",
-   "note": "Не может менять свойства здоровья, маны и энергетического щита",
-   "title": "Меняет свойство на Глазе хранителя"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Fenumal_Scorpion"
-   ],
-   "category": "Превратить этот уникальный предмет",
-   "note": "",
-   "title": "в другой случайный уникальный предмет"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farric_Tiger_Alpha"
-   ],
-   "category": "Открыть портал",
-   "note": "",
-   "title": "в берлогу Фаррул"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Saqawine_Rhex"
-   ],
-   "category": "Открыть портал",
-   "note": "",
-   "title": "в гнездо Сакаваля"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Fenumal_Hybrid_Arachnid"
-   ],
-   "category": "Открыть портал",
-   "note": "",
-   "title": "в логово Фенумы"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Craicic_Spider_Crab"
-   ],
-   "category": "Открыть портал",
-   "note": "",
-   "title": "в грот Краценна"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Farrul,_First_of_the_Plains"
-   ],
-   "category": "Добавить умение Духа на предмет",
-   "note": "Дух кошки",
-   "title": "умение Дух кошки"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Saqawal,_First_of_the_Sky"
-   ],
-   "category": "Добавить умение Духа на предмет",
-   "note": "Дух птицы",
-   "title": "умение Дух птицы"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Fenumus,_First_of_the_Night"
-   ],
-   "category": "Добавить умение Духа на предмет",
-   "note": "Дух паука",
-   "title": "умение Дух паука"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Craiceann,_First_of_the_Deep"
-   ],
-   "category": "Добавить умение Духа на предмет",
-   "note": "Дух краба",
-   "title": "умение Дух краба"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Farrul,_First_of_the_Plains",
-    "Black_Mórrigan"
-   ],
-   "category": "Добавить умение Духа на предмет",
-   "note": "",
-   "title": "умение Дух кошки 30 уровня"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Saqawal,_First_of_the_Sky",
-    "Black_Mórrigan"
-   ],
-   "category": "Добавить умение Духа на предмет",
-   "note": "",
-   "title": "умение Дух птицы 30 уровня"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Fenumus,_First_of_the_Night",
-    "Black_Mórrigan"
-   ],
-   "category": "Добавить умение Духа на предмет",
-   "note": "",
-   "title": "умение Дух паука 30 уровня"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Craiceann,_First_of_the_Deep",
-    "Black_Mórrigan"
-   ],
-   "category": "Добавить умение Духа на предмет",
-   "note": "",
-   "title": "умение Дух краба 30 уровня"
-  },
-  {
-   "any": 3,
-   "beasts": [
-    "Vivid_Watcher"
-   ],
-   "category": "Пожертвовать исключительным камнем поддержки",
-   "note": "Полученные камни не будут исключительными",
-   "title": "и получить 3 камня поддержки высокого уровня и высокого качества"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Craicic_Croaker",
-    "Black_Mórrigan"
-   ],
-   "category": "Применить прядь Хинекоры",
-   "note": "",
-   "title": "в волшебный предмет"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Fenumal_Plagued_Arachnid",
-    "Black_Mórrigan"
-   ],
-   "category": "Расколоть два свойства",
-   "note": "Не работает на расколотых предметах и предметах с влиянием",
-   "title": "на редком талисмане с как минимум 6 свойствами"
-  },
-  {
-   "any": 2,
-   "beasts": [
-    "Craicic_Sand_Spitter",
-    "Black_Mórrigan"
-   ],
-   "category": "Изменить предмет",
-   "note": "",
-   "title": "чтобы получить максимально возможное количество связей"
-  },
-  {
-   "any": 2,
+   "any": 0,
    "beasts": [
     "Craicic_Shield_Crab",
     "Black_Mórrigan"
@@ -2528,13 +2129,596 @@
    "title": "чтобы получить максимально возможное количество гнезд"
   },
   {
-   "any": 3,
+   "any": 0,
+   "beasts": [
+    "Craicic_Sand_Spitter"
+   ],
+   "category": "Создать валюту",
+   "note": "",
+   "title": "Сфера соединения"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Sand_Spitter",
+    "Black_Mórrigan"
+   ],
+   "category": "Изменить предмет",
+   "note": "",
+   "title": "чтобы получить максимально возможное количество связей"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Saqawine_Chimeral"
+   ],
+   "category": "Создать валюту",
+   "note": "",
+   "title": "Случайную валюту в стопке из 10 штук"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Frost_Hellion_Alpha"
+   ],
+   "category": "Расколоть свойство",
+   "note": "Не работает на расколотых предметах и предметах с влиянием",
+   "title": "на редком талисмане с как минимум 4 свойствами"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Frost_Hellion_Alpha",
+    "Farric_Gargantuan"
+   ],
+   "category": "Создать валюту",
+   "note": "",
+   "title": "Стопка из 3 сфер небытия"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Gargantuan"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Шлем"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Savage_Crab"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Предмет"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Savage_Crab",
+    "Saqawine_Cobra"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "Работает только на редких картах",
+   "title": "Добавляет свойство на редкую карту"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Flame_Hellion_Alpha"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Кольцо"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Chieftain"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Амулет"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Ape"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Пояс"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Goatman"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Флакон"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Ursa"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Нательный доспех"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Saqawine_Retch"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Сапоги"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Widow"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Перчатки"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Watcher"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Коготь или кинжал"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Watcher",
+    "Craicic_Maw"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "",
+   "title": "Добавляет свойство на предмет Охотника"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Saqawine_Cobra"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Булава или скипетр"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Devourer"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Щит или колчан"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Devourer",
+    "Craicic_Maw"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "",
+   "title": "Добавляет свойство на предмет Создателя"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Saqawine_Blood_Viper"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Меч или топор"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Saqawine_Blood_Viper",
+    "Craicic_Maw"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "",
+   "title": "Добавляет свойство на предмет Древнего"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Queen"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Посох"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Queen",
+    "Craicic_Maw"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "",
+   "title": "Добавляет свойство на предмет Избавительницы"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Goliath"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Лук"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Goliath",
+    "Craicic_Maw"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "",
+   "title": "Добавляет свойство на предмет Крестоносца"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Scrabbler"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Жезл"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Scrabbler",
+    "Craicic_Maw"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "",
+   "title": "Добавляет свойство на предмет Вождя"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Taurus"
+   ],
+   "category": "Создать уникальный предмет",
+   "note": "",
+   "title": "Карта"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Squid"
+   ],
+   "category": "Преобразовать предмет",
+   "note": "Сохраняет собственные и добавленные свойства",
+   "title": "Изменить базовый тип талисмана"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Wild_Brambleback"
+   ],
+   "category": "Преобразовать предмет",
+   "note": "",
+   "title": "Добавляет 500 млн опыта исключительному камню поддержки"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Vivid_Vulture"
+   ],
+   "category": "Преобразовать предмет",
+   "note": "",
+   "title": "Меняет собственное синтезированное свойство на уникальном предмете"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Magma_Hound"
+   ],
+   "category": "Создать предмет",
+   "note": "",
+   "title": "Осквернённый камень с 23% качества"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Pit_Hound"
+   ],
+   "category": "Создать предмет",
+   "note": "",
+   "title": "Осквернённый камень 21 уровня"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Saqawine_Vulture"
+   ],
+   "category": "Создать предмет",
+   "note": "",
+   "title": "Редкий предмет с 6-ю соединёнными гнёздами"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Vivid_Abberarach"
+   ],
+   "category": "Создать предмет",
+   "note": "",
+   "title": "Карта хранителя Создателя, хранителя Древнего или Завоевателя"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Primal_Rhex_Matriarch"
+   ],
+   "category": "Создать предмет",
+   "note": "",
+   "title": "Уникальная карта Синтеза"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Primal_Crushclaw"
+   ],
+   "category": "Создать предмет",
+   "note": "",
+   "title": "Стопка нитей"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Primal_Cystcaller"
+   ],
+   "category": "Создать предмет",
+   "note": "",
+   "title": "Карта кошмара"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Croaker"
+   ],
+   "category": "Создать слепок",
+   "note": "",
+   "title": "волшебного предмета"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Croaker",
+    "Black_Mórrigan"
+   ],
+   "category": "Применить прядь Хинекоры",
+   "note": "",
+   "title": "в волшебный предмет"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Plagued_Arachnid"
+   ],
+   "category": "Создать слепок",
+   "note": "",
+   "title": "редкого талисмана"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Plagued_Arachnid",
+    "Black_Mórrigan"
+   ],
+   "category": "Расколоть два свойства",
+   "note": "Не работает на расколотых предметах и предметах с влиянием",
+   "title": "на редком талисмане с как минимум 6 свойствами"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Vassal"
+   ],
+   "category": "Осквернить карту",
+   "note": "",
+   "title": "чтобы получить собственное свойство"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Vassal",
+    "Fenumal_Scorpion"
+   ],
+   "category": "Осквернить карту",
+   "note": "",
+   "title": "Дважды"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Scorpion"
+   ],
+   "category": "Превратить этот уникальный предмет",
+   "note": "",
+   "title": "в другой случайный уникальный предмет"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Lynx_Alpha"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "Работает только на редких предметах",
+   "title": "Добавить суффикс, удалить случайный префикс"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Wolf_Alpha"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "Работает только на редких предметах",
+   "title": "Добавить префикс, удалить случайный суффикс"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Wild_Bristle_Matron"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "",
+   "title": "Добавляет ремесленное мета-свойство на неуникальный предмет"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Wild_Hellion_Alpha"
+   ],
+   "category": "Изменить свойства на предмете",
+   "note": "Не может менять свойства здоровья, маны и энергетического щита",
+   "title": "Меняет свойство на Глазе хранителя"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farric_Tiger_Alpha"
+   ],
+   "category": "Открыть портал",
+   "note": "",
+   "title": "в берлогу Фаррул"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Saqawine_Rhex"
+   ],
+   "category": "Открыть портал",
+   "note": "",
+   "title": "в гнездо Сакаваля"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumal_Hybrid_Arachnid"
+   ],
+   "category": "Открыть портал",
+   "note": "",
+   "title": "в логово Фенумы"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craicic_Spider_Crab"
+   ],
+   "category": "Открыть портал",
+   "note": "",
+   "title": "в грот Краценна"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farrul,_First_of_the_Plains"
+   ],
+   "category": "Добавить умение Духа на предмет",
+   "note": "Дух кошки",
+   "title": "умение Дух кошки"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Farrul,_First_of_the_Plains",
+    "Black_Mórrigan"
+   ],
+   "category": "Добавить умение Духа на предмет",
+   "note": "",
+   "title": "умение Дух кошки 30 уровня"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Saqawal,_First_of_the_Sky"
+   ],
+   "category": "Добавить умение Духа на предмет",
+   "note": "Дух птицы",
+   "title": "умение Дух птицы"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Saqawal,_First_of_the_Sky",
+    "Black_Mórrigan"
+   ],
+   "category": "Добавить умение Духа на предмет",
+   "note": "",
+   "title": "умение Дух птицы 30 уровня"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumus,_First_of_the_Night"
+   ],
+   "category": "Добавить умение Духа на предмет",
+   "note": "Дух паука",
+   "title": "умение Дух паука"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Fenumus,_First_of_the_Night",
+    "Black_Mórrigan"
+   ],
+   "category": "Добавить умение Духа на предмет",
+   "note": "",
+   "title": "умение Дух паука 30 уровня"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craiceann,_First_of_the_Deep"
+   ],
+   "category": "Добавить умение Духа на предмет",
+   "note": "Дух краба",
+   "title": "умение Дух краба"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Craiceann,_First_of_the_Deep",
+    "Black_Mórrigan"
+   ],
+   "category": "Добавить умение Духа на предмет",
+   "note": "",
+   "title": "умение Дух краба 30 уровня"
+  },
+  {
+   "any": 0,
    "beasts": [
     "Black_Mórrigan"
    ],
    "category": "Создать уникальный предмет",
    "note": "",
    "title": "Талисман"
+  },
+  {
+   "any": 0,
+   "beasts": [
+    "Vivid_Watcher"
+   ],
+   "category": "Пожертвовать исключительным камнем поддержки",
+   "note": "Полученные камни не будут исключительными",
+   "title": "и получить 3 камня поддержки высокого уровня и высокого качества"
   }
  ]
 }

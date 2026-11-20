@@ -22,7 +22,6 @@ export const buildRegex = (store: MapsStore): string => {
 
     moreCurrency,
     moreMaps,
-    moreScarab,
 
     includeNormalMaps,
     includeMagicMaps,
@@ -57,12 +56,11 @@ export const buildRegex = (store: MapsStore): string => {
   addIfHas(level, "Ур. {0}", { maxAllowed: 17, withBraces: false });
   addIfHas(quality, "во: {0}$", { maxAllowed: 20 });
 
-  addIfHas(quantity, "^Кол.+: \\+{0}%");
+  addIfHas(quantity, "^Наг.+: \\+{0}%");
   addIfHas(rarity, "^Ред.+: \\+{0}%");
   addIfHas(packSize, "ров: \\+{0}%");
   addIfHas(moreCurrency, "юты: \\+{0}%");
   addIfHas(moreMaps, "арт: \\+{0}%");
-  addIfHas(moreScarab, "еев: \\+{0}%");
 
   const includeMapsRegexArr = [
     [includeNormalMaps, "О"],

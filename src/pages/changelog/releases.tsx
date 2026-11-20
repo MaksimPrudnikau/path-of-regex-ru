@@ -12,6 +12,46 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "1.5.0",
+    date: "2026-11-20",
+    changes: [
+      "Сайт обновлён под патч 3.30 Covens of Umbra",
+      () => (
+        <>
+          Лига выбирается <b>одна на весь сайт</b> в шапке
+        </>
+      ),
+      () => (
+        <>
+          На странице{" "}
+          <PageLink href="/fragments" icon="fragments">
+            фрагментов
+          </PageLink>{" "}
+          вместо <GameEntity icon="scarabs" tone="text-accent">скарабеев</GameEntity> вкладка{" "}
+          <GameEntity icon="threads" tone="text-accent">нитей</GameEntity>, вкладка Всепламени убрана
+        </>
+      ),
+      () => (
+        <>
+          <GameEntity icon="bestiary" tone="text-warning">Жёлтые звери</GameEntity> на странице{" "}
+          <PageLink href="/bestiary" icon="bestiary">
+            бестиария
+          </PageLink>{" "}
+          показываются только в Standard и Hardcore
+        </>
+      ),
+      () => (
+        <>
+          На странице{" "}
+          <PageLink href="/maps" icon="maps">
+            карт
+          </PageLink>{" "}
+          фильтр количества предметов стал фильтром <b>наград в Атласе</b>, добавлены новые суффиксы редких карт
+        </>
+      ),
+    ],
+  },
+  {
     version: "1.4.0",
     date: "2026-11-12",
     changes: [

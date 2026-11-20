@@ -6,7 +6,6 @@ export function AdditionalLootModifiers() {
     <GenericModifiers title="Разное">
       <RangeInput model={"moreCurrency"}>Больше валюты</RangeInput>
       <RangeInput model={"moreMaps"}>Больше карт</RangeInput>
-      <RangeInput model={"moreScarab"}>Больше скарабеев</RangeInput>
     </GenericModifiers>
   );
 }

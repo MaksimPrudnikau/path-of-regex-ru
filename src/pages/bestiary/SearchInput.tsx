@@ -9,7 +9,7 @@ export function SearchInput() {
       <span class="label">Поиск</span>
       <input
         onInput={(e) => setSearch(e.currentTarget.value)}
-        placeholder="Зверь или рецепт: «кольцо», «Фаррул», «скарабей»…"
+        placeholder="Зверь или рецепт: «кольцо», «Фаррул», «нить»…"
         type="text"
         value={search()}
       />

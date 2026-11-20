@@ -31,6 +31,7 @@
   - **SSG-страница без серверных данных** целиком подключается через `clientOnly(...)` (см. `src/routes/maps.tsx`).
   - **SSR-страница** рендерится на сервере полностью, с настройками по умолчанию, а сохранённое состояние подставляется в `onMount` уже в браузере (см. `src/pages/bestiary/context/savedState.ts`). Так кэш ISR отдаёт готовую страницу без мигания, и гидратация не ломается. Всё, что зависит от окружения (часовой пояс, `localStorage`, `navigator`), не должно влиять на первый рендер: например, дату форматируй с явным `timeZone`.
 - Серверные данные загружаются в маршруте и передаются в страницу пропсами (см. `src/routes/bestiary.tsx`).
+- **Лига выбирается одна на весь сайт** в шапке (`src/components/league/`): список лиг с poe.ninja (`getLeagues`), выбор в `localStorage` восстанавливается в `onMount`. Страницы берут лигу из `LeagueContext`, а не из своего профиля. То, что осталось только в постоянных лигах (жёлтые звери), показывается, когда `isPermanent()` истинно.
 - Стили: **Tailwind CSS 4** (`@tailwindcss/vite`, конфиг в `src/app.css`, без `tailwind.config`) + **daisyUI 5** (темы `winter`/`dim`). Используй классы daisyUI (`btn`, `input`, `link`…) и токены темы (`text-primary`, `bg-base-300`), а не захардкоженные цвета.
 - **У переключателей выбора варианты всегда видно раздельно.** В группах кнопок, где выбирается один вариант (`join` из `btn`, `tabs`: валюта, «и/или», вкладки тайника), у каждого варианта есть своя граница: выбранный выделяется `btn-primary` или `tab-active border-primary`, невыбранный получает `btn-ghost border-base-content/20` (у `tab` это `border border-base-content/15`). Иначе в тёмной теме невыбранная кнопка сливается с фоном. Образцы: `src/components/price/CurrencySwitcher.tsx`, `src/pages/flasks/card/JoinToggle.tsx`, `src/pages/fragments/TabStrip.tsx`.
 - Проект **ESM** (`"type": "module"`), TypeScript `strict`, `moduleResolution: bundler`. Алиасы: `~/*` → `src/*`, `@/*` → корень. Внутри `src` импортируй через `~/`, а соседние файлы относительным путём (`./Tab`).
@@ -79,8 +80,8 @@
 
 ## Данные фрагментов
 
-- Источник данных: `data/fragments.json`, страница `/fragments` импортирует его напрямую (`src/pages/fragments/data.ts`). В нём предметы четырёх вкладок тайника: `general` (Общий), `scarab` (Скарабей), `allflame` (Всепламень) и `eldritch` (Древние сущности, угли и ихор Древних). У предмета `id` с poe.ninja, русское имя с poedb.tw, regex и иконка с `web.poecdn.com`. Вкладки и их типы poe.ninja описаны в `src/pages/fragments/tabs.ts`.
-- Цены грузятся на сервере (`getFragmentPrices`, `query` с `"use server"`) через exchange API poe.ninja: по одному запросу на тип (`Fragment`, `Scarab`, `AllflameEmber`, `Currency`) для каждой лиги, поэтому цены всех четырёх вкладок приходят вместе, а курс дивана берётся из них же. Страница отдаётся через ISR на 30 минут. Запасной снимок: `data/fragments-prices.json`.
+- Источник данных: `data/fragments.json`, страница `/fragments` импортирует его напрямую (`src/pages/fragments/data.ts`). В нём предметы трёх вкладок тайника: `general` (Общий), `thread` (Нити) и `eldritch` (Древние сущности, угли и ихор Древних). Скарабеев и вкладку Всепламени убрали после патча 3.30. У предмета `id` с poe.ninja, русское имя с poedb.tw, regex и иконка с `web.poecdn.com`. Вкладки и их типы poe.ninja описаны в `src/pages/fragments/tabs.ts`.
+- Цены грузятся на сервере (`getFragmentPrices`, `query` с `"use server"`) через exchange API poe.ninja: по одному запросу на тип (`Fragment`, `Thread`, `Currency`) для каждой лиги, поэтому цены всех вкладок приходят вместе, а курс дивана берётся из них же. Страница отдаётся через ISR на 30 минут. Запасной снимок: `data/fragments-prices.json`.
 - Regex предмета строится так же, как у зверей (`shortestUniqueRegex`), но эталоном служит весь текст остальных предметов: имя, свойства и описание с poedb (`scripts/fragments/data/poedb-item-texts.json`). Игра ищет по всему тексту предмета, поэтому regex по одному имени подсвечивал лишнее (слова из описаний скарабеев). Если в игре подсветилось лишнее, добавь этот текст в эталон и снова прогони проверки.
 - Строка поиска собирается для текущей вкладки: `"включить|…" "!исключить|…"`. Длиннее 250 символов делится на порции только список включения.
 - Скрипты: `bun run fragments:fetch` (заново собрать предметы и regex, около двух минут), `fragments:prices` (обновить снимок цен), `fragments:check` (`--apply` записывает исправления), `fragments:simulate` (сквозная проверка `buildFragmentBatches`). После правок прогоняй `fragments:check` и `fragments:simulate`, ожидаемо `с ошибками 0` и `ошибок: 0`.
@@ -115,6 +116,7 @@
 |---|---|---|
 | Карты, T17 | `maps` | `text-error` |
 | Скарабеи | `scarabs` | `text-accent` |
+| Нити | `threads` | `text-accent` |
 | Хаос, валюта | `chaos` | `text-secondary` |
 | Диван | `divine` | `text-warning` |
 | Красные звери | `bestiary` | `text-error` |

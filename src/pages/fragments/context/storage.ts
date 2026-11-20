@@ -1,3 +1,4 @@
+import { TABS } from "../tabs";
 import { type FragmentsStore, initialFragmentsState } from "./context";
 
 export const DEFAULT_PROFILE = "default";
@@ -31,7 +32,9 @@ function withDefaults(profiles: Record<string, unknown>): Record<string, Fragmen
     Object.entries(profiles).map(([name, profile]) => {
       const saved = isRecord(profile) ? profile : {};
       const selections = isRecord(saved.selections) ? saved.selections : {};
-      return [name, { ...initial, ...saved, selections: { ...initial.selections, ...selections } }];
+      const knownSelections = Object.fromEntries(TABS.map((tab) => [tab.id, selections[tab.id] ?? initial.selections[tab.id]]));
+      const tab = TABS.find((known) => known.id === saved.tab)?.id ?? initial.tab;
+      return [name, { ...initial, ...saved, selections: knownSelections as FragmentsStore["selections"], tab }];
     }),
   );
 }

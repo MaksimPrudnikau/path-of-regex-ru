@@ -30,11 +30,11 @@ function highlights(search: string, itemText: string, caseInsensitive: boolean) 
   });
 }
 
-const SERVICE = ["Класс предмета: Карты", "Карта взморья", "Уровень карты: 16", "Количество предметов: +80%", "Редкость предметов: +40%", "Размер групп монстров: +25%"];
+const SERVICE = ["Класс предмета: Карты", "Карта взморья", "Уровень карты: 16", "Награды в Атласе: +80%", "Редкость предметов: +40%", "Размер групп монстров: +25%"];
 
 const poedb = loadPoedb();
 const { matched } = matchMods(loadDbMods(), poedb) as { matched: Mod[] };
-const pool = poedb.filter((m: { group: string }) => m.group === "normal").map((m: { lines: string[] }) => m.lines.filter((l) => !/[a-z]/i.test(l) && !/найденных предметов|групп монстров|больше находим/.test(l))).filter((l: string[]) => l.length);
+const pool = poedb.filter((m: { group: string }) => m.group === "normal").map((m: { lines: string[] }) => m.lines.filter((l) => !/[a-z]/i.test(l) && !/найденных предметов|наград в Атласе|групп монстров|больше находим|больше количества находим/.test(l))).filter((l: string[]) => l.length);
 
 let seed = 42;
 const rand = (n: number) => ((seed = (seed * 1103515245 + 12345) % 2 ** 31), seed % n);
@@ -47,7 +47,7 @@ const hasMod = (lines: string[], mod: Mod) => {
 };
 
 function randomMap(force?: string[]) {
-  const mods = Array.from({ length: 1 + rand(6) }, () => pool[rand(pool.length)]);
+  const mods = Array.from({ length: 1 + rand(force ? 8 : 9) }, () => pool[rand(pool.length)]);
   if (force) mods.splice(rand(mods.length + 1), 0, force);
   const rarity = mods.length > 2 ? "Редкий" : "Волшебный";
   const lines = mods.flat();

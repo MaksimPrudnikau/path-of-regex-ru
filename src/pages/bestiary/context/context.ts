@@ -6,7 +6,6 @@ import type { Currency } from "~/components/price/currency";
 export type BestiaryStore = {
   selected: string[];
   exclude: boolean;
-  league: string;
   currency: Currency;
   colors: BeastColor[];
   group: string;
@@ -44,7 +43,6 @@ export function initialBestiaryState(): BestiaryStore {
     exclude: false,
     family: "",
     group: "",
-    league: "",
     maxChaos: null,
     minChaos: null,
     selected: [],

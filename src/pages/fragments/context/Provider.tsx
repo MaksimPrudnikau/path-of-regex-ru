@@ -1,6 +1,7 @@
 import { batch, createMemo, createSignal, type ParentProps } from "solid-js";
 import { type Currency, PriceControlsContext } from "~/components/price";
 import { priceSteps } from "~/components/price/priceSteps";
+import { usePageLeague } from "~/components/league";
 import { createProfileActions } from "~/components/profile";
 import { divineChaosOf, type PriceSnapshot, pricesOf } from "~/lib/prices";
 import { items } from "../data";
@@ -13,12 +14,13 @@ import { createSavedProfiles } from "./savedState";
 
 export function FragmentsContextProvider(props: ParentProps<{ prices: PriceSnapshot }>) {
   const saved = createSavedProfiles();
+  const { league } = usePageLeague();
   const [batchIndex, setBatchIndex] = createSignal(0);
   const [search, setSearch] = createSignal("");
 
   const state = createMemo(() => saved.profiles[saved.currentName()] ?? initialFragmentsState());
-  const prices = createMemo(() => pricesOf(props.prices, state().league));
-  const divineChaos = createMemo(() => divineChaosOf(props.prices, state().league));
+  const prices = createMemo(() => pricesOf(props.prices, league()));
+  const divineChaos = createMemo(() => divineChaosOf(props.prices, league()));
   const currency = createMemo<Currency>(() => (state().currency === "divine" && divineChaos() !== null ? "divine" : "chaos"));
   const chaosPerUnit = createMemo(() => (currency() === "divine" ? (divineChaos() ?? 1) : 1));
   const tabItems = createMemo(() => sortByPrice(items.filter((item) => item.tab === state().tab), prices()));
@@ -98,11 +100,9 @@ export function FragmentsContextProvider(props: ParentProps<{ prices: PriceSnaps
           chaosPerUnit,
           currency,
           isDivineAvailable: () => divineChaos() !== null,
-          league: () => state().league,
           maxChaos: () => state().maxChaos,
           minChaos: () => state().minChaos,
           setCurrency: (next) => update({ currency: next }),
-          setLeague: (league) => applyRange({ league }),
           setRange: applyRange,
           snapshot: () => props.prices,
           steps,

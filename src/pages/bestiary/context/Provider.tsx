@@ -1,4 +1,5 @@
 import { batch, createMemo, createSignal, type ParentProps } from "solid-js";
+import { usePageLeague } from "~/components/league";
 import { createProfileActions } from "~/components/profile";
 import { PriceControlsContext } from "~/components/price";
 import { priceSteps } from "~/components/price/priceSteps";
@@ -7,21 +8,22 @@ import type { Currency } from "~/components/price/currency";
 import { divineChaosOf, type PriceSnapshot, pricesOf } from "~/lib/prices";
 import { buildBestiaryBatches, MAX_REGEX_LENGTH } from "../regex-panel/buildBestiaryRegex";
 import { BestiaryContext, type BestiaryStore, initialBestiaryState } from "./context";
-import { isInPriceRange, matchesFilters, sortByPrice } from "./derive";
+import { beastsOfLeague, isInPriceRange, matchesFilters, sortByPrice } from "./derive";
 import { createSavedProfiles } from "./savedState";
 
 export function BestiaryContextProvider(props: ParentProps<{ prices: PriceSnapshot }>) {
   const saved = createSavedProfiles();
+  const { isPermanent, league } = usePageLeague();
   const [search, setSearch] = createSignal("");
   const [batchIndex, setBatchIndex] = createSignal(0);
 
   const state = createMemo(() => saved.profiles[saved.currentName()] ?? initialBestiaryState());
   const selectedIds = createMemo(() => new Set(state().selected));
-  const prices = createMemo(() => pricesOf(props.prices, state().league));
-  const divineChaos = createMemo(() => divineChaosOf(props.prices, state().league));
+  const prices = createMemo(() => pricesOf(props.prices, league()));
+  const divineChaos = createMemo(() => divineChaosOf(props.prices, league()));
   const currency = createMemo<Currency>(() => (state().currency === "divine" && divineChaos() !== null ? "divine" : "chaos"));
   const chaosPerUnit = createMemo(() => (currency() === "divine" ? (divineChaos() ?? 1) : 1));
-  const sortedBeasts = createMemo(() => sortByPrice(beasts, prices()));
+  const sortedBeasts = createMemo(() => sortByPrice(beastsOfLeague(beasts, isPermanent()), prices()));
   const visibleBeasts = createMemo(() => sortedBeasts().filter((beast) => matchesFilters(beast, state())));
   const batches = createMemo(() => buildBestiaryBatches(state(), sortedBeasts(), MAX_REGEX_LENGTH));
   const currentBatch = createMemo(() => Math.max(0, Math.min(batchIndex(), batches().length - 1)));
@@ -75,11 +77,9 @@ export function BestiaryContextProvider(props: ParentProps<{ prices: PriceSnapsh
           chaosPerUnit,
           currency,
           isDivineAvailable: () => divineChaos() !== null,
-          league: () => state().league,
           maxChaos: () => state().maxChaos,
           minChaos: () => state().minChaos,
           setCurrency: (next) => update({ currency: next }),
-          setLeague: (league) => applyFilters({ league }),
           setRange: applyFilters,
           snapshot: () => props.prices,
           steps,

@@ -1,16 +1,21 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fetchBeastPrices, fetchLeagues } from "../../src/pages/bestiary/price/ninja.ts";
 import { CORPUS_FILE, corpusNames, saveBestiary, shortestUniqueRegex } from "./lib.mjs";
-import { bestiaryModNames, fetchPage, monsterNames, parseBeast, parseRecipes, poedbUrl } from "./poedb.mjs";
+import { bestiaryModNames, fetchPage, monsterNames, parseBeast, parseRecipes, poedbUrl, recipeBeastIds } from "./poedb.mjs";
 
-const recipes = mergeRecipes([], parseRecipes(await fetchPoedb("Bestiary_Recipe")));
+const recipeRows = recipeBeastIds(await fetchPoedb("Bestiary_Recipe", { lang: "us" })).filter((ids) => ids.length > 0);
+const recipes = [];
 const beasts = new Map();
 
-for (let index = 0; index < recipeBeastIds().length; index++) {
-  const id = recipeBeastIds()[index];
+for (let index = 0; index < redBeastIds().length; index++) {
+  const id = redBeastIds()[index];
   const html = await fetchPoedb(id);
   beasts.set(id, { ...parseBeast(html), color: "red", id });
   mergeRecipes(recipes, parseRecipes(html));
+}
+
+if (recipes.length < recipeRows.length) {
+  fail(`на русских страницах зверей ${recipes.length} рецептов, а в английском списке рецептов со зверями ${recipeRows.length}`);
 }
 
 const ninjaIds = new Set();
@@ -50,8 +55,8 @@ saveBestiary({ beasts: list, recipes });
 const yellow = list.filter((beast) => beast.color === "yellow").length;
 console.log(`зверей: ${list.length} (красных ${list.length - yellow}, жёлтых ${yellow}), рецептов: ${recipes.length}, имён в эталоне: ${names.size}`);
 
-function recipeBeastIds() {
-  return [...new Set(recipes.flatMap((recipe) => recipe.beasts))];
+function redBeastIds() {
+  return [...new Set([...recipeRows.flat(), ...recipes.flatMap((recipe) => recipe.beasts)])];
 }
 
 function mergeRecipes(target, found) {
@@ -63,7 +68,7 @@ function mergeRecipes(target, found) {
 }
 
 async function fetchPoedb(slug, options = {}) {
-  const body = await fetchPage(poedbUrl(slug));
+  const body = await fetchPage(poedbUrl(slug, options.lang));
   if (typeof body === "string") return body;
   if (options.optional) return undefined;
   fail(body.error);

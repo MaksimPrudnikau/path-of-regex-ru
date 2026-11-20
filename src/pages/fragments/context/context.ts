@@ -11,7 +11,6 @@ export type FragmentsSelection = {
 
 export type FragmentsStore = {
   tab: TabId;
-  league: string;
   currency: Currency;
   minChaos: number | null;
   maxChaos: number | null;
@@ -44,14 +43,12 @@ export const FragmentsContext = createContext<Context>({} as unknown as Context)
 export function initialFragmentsState(): FragmentsStore {
   return {
     currency: "chaos",
-    league: "",
     maxChaos: null,
     minChaos: null,
     selections: {
-      allflame: emptySelection(),
       eldritch: emptySelection(),
       general: emptySelection(),
-      scarab: emptySelection(),
+      thread: emptySelection(),
     },
     tab: "general",
   };

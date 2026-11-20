@@ -6,8 +6,6 @@ export type PriceRangePatch = { minChaos?: number | null; maxChaos?: number | nu
 
 export type PriceControls = {
   snapshot: Accessor<PriceSnapshot>;
-  league: Accessor<string>;
-  setLeague: (league: string) => void;
   currency: Accessor<Currency>;
   setCurrency: (currency: Currency) => void;
   chaosPerUnit: Accessor<number>;

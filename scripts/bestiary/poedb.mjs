@@ -1,5 +1,5 @@
-const POEDB = "https://poedb.tw/ru";
-const ANY_BEAST = "Любой";
+const POEDB = "https://poedb.tw";
+const ANY_RED_BEAST = 'title="AnyRedBeast';
 const MAX_ATTEMPTS = 5;
 
 export async function fetchPage(url, attempt = 1) {
@@ -13,8 +13,17 @@ export async function fetchPage(url, attempt = 1) {
   return fetchPage(url, attempt + 1);
 }
 
-export function poedbUrl(slug) {
-  return `${POEDB}/${encodeURIComponent(slug)}`;
+export function poedbUrl(slug, lang = "ru") {
+  return `${POEDB}/${lang}/${encodeURIComponent(slug)}`;
+}
+
+export function recipeBeastIds(html) {
+  const table = html.slice(html.indexOf("Bestiary Recipe /"));
+  const rows = table.slice(0, table.indexOf("</table>")).match(/<tr><td>[\s\S]*?<\/tr>/g) ?? [];
+  return rows.map((row) => {
+    const ingredients = [...row.matchAll(/<td>([\s\S]*?)<\/td>/g)][1]?.[1] ?? "";
+    return [...ingredients.matchAll(/href="\/us\/([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
+  });
 }
 
 export function parseRecipes(html) {
@@ -26,7 +35,7 @@ export function parseRecipes(html) {
     if (beasts.length === 0) return [];
     const [heading, note = ""] = title.split(/<br\s*\/?>/);
     const [category, ...rest] = decode(heading).split(": ");
-    const anyCount = ingredients.split(`data-bs-title="${ANY_BEAST}`).length - 1;
+    const anyCount = ingredients.split(ANY_RED_BEAST).length - 1;
     return [{ any: anyCount, beasts, category, note: decode(note), title: rest.join(": ") }];
   });
 }

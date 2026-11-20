@@ -41,7 +41,7 @@ export function parseBases(html) {
 }
 
 export function baseIcons(html) {
-  return new Map([...html.matchAll(/href="([^"/]+)"><img loading="lazy" src="([^"]+\.webp)"/g)].map((m) => [m[1], m[2]]));
+  return new Map([...html.matchAll(/href="([^"/]+)"><img [^>]*?src="([^"]+\.webp)"/g)].map((m) => [m[1], m[2]]));
 }
 
 export function baseLevels(html) {
