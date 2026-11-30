@@ -20,7 +20,7 @@ export function RankedBeastRow(props: { beast: Beast; rule: "include" | "exclude
       onClick={() => toggleListBeast(props.rule, props.beast.id)}
       type="button"
     >
-      <span class="min-w-0 grow wrap-anywhere">{props.beast.name}</span>
+      <span class="min-w-0 grow wrap-anywhere" classList={{ "text-warning": props.beast.color === "yellow" && !active() }}>{props.beast.name}</span>
       <span class="flex min-w-0 shrink-0 flex-wrap items-center gap-x-1 tabular-nums sm:gap-x-3">
         <For each={priceCurrencies}>
           {(currency) => (

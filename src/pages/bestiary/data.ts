@@ -1,10 +1,12 @@
 import bestiary from "@/data/bestiary.json";
 
+export type BeastColor = "red" | "yellow";
+
 export type Beast = {
   id: string;
   name: string;
   regex: string;
-  color: "red";
+  color: BeastColor;
   group: string;
   family: string;
 };

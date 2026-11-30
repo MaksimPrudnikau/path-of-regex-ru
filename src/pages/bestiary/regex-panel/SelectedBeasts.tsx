@@ -3,8 +3,8 @@ import { BestiaryContext } from "../context";
 import { beastById } from "../data";
 
 export function SelectedBeasts() {
-  const { state, toggleBeast } = useContext(BestiaryContext);
-  const selected = createMemo(() => state().selected.flatMap((id) => beastById.get(id) ?? []));
+  const { isBeastAvailable, state, toggleBeast } = useContext(BestiaryContext);
+  const selected = createMemo(() => state().selected.filter(isBeastAvailable).flatMap((id) => beastById.get(id) ?? []));
   const hiddenCount = createMemo(() => Math.max(0, selected().length - MAX_SHOWN));
 
   return (
@@ -15,7 +15,8 @@ export function SelectedBeasts() {
           {(beast) => (
             <button
               aria-label={`Убрать ${beast.name}`}
-              class="badge badge-soft badge-error gap-1 cursor-pointer hover:badge-outline"
+              class="badge badge-soft gap-1 cursor-pointer hover:badge-outline"
+              classList={{ "badge-error": beast.color === "red", "badge-warning": beast.color === "yellow" }}
               onClick={() => toggleBeast(beast.id)}
               type="button"
             >

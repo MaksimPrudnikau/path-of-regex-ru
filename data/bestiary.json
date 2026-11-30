@@ -407,6 +407,1686 @@
    "color": "red",
    "id": "Fenumal_Plagued_Arachnid",
    "regex": "ной арахнид Фен"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Амброзия, дочь Мервейл",
+   "color": "yellow",
+   "id": "Ambrosia,_Daughter_of_Merveil",
+   "regex": "Амбр"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Безучастный смотритель",
+   "color": "yellow",
+   "id": "Soulless_Watcher",
+   "regex": "езуч"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Благословенная Мервейл",
+   "color": "yellow",
+   "id": "Merveil's_Blessed",
+   "regex": "венная Мер"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Выбеленный ползун",
+   "color": "yellow",
+   "id": "Bleached_Crawler",
+   "regex": "ленный пол"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Галечник",
+   "color": "yellow",
+   "id": "Gravel_Eater",
+   "regex": "Гале"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Гранитный плевун",
+   "color": "yellow",
+   "id": "Granite_Eater",
+   "regex": "нитн"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Завороженный краб",
+   "color": "yellow",
+   "id": "Enraptured_Crab",
+   "regex": "женный кра"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Заражённая пасть",
+   "color": "yellow",
+   "id": "Infested_Maw",
+   "regex": "ённая пас"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Заражённый краб",
+   "color": "yellow",
+   "id": "Infested_Crab",
+   "regex": "^Заражённый краб$"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Заражённый ползун",
+   "color": "yellow",
+   "id": "Infested_Crawler",
+   "regex": "ённый пол"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Звериная пасть",
+   "color": "yellow",
+   "id": "Bestial_Maw",
+   "regex": "вери"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Зеркальный квакун",
+   "color": "yellow",
+   "id": "Chrome-touched_Croaker",
+   "regex": "ьный ква"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Зловонная пасть",
+   "color": "yellow",
+   "id": "Fetid_Maw",
+   "regex": "онна"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Избранник Мервейл",
+   "color": "yellow",
+   "id": "Merveil's_Chosen",
+   "regex": "ник Мер"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Избранница Мервейл",
+   "color": "yellow",
+   "id": "Merveil's_Favoured",
+   "regex": "нниц"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Ископаемый плевун",
+   "color": "yellow",
+   "id": "Fossil_Eater",
+   "regex": "опае"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Каменный плевун",
+   "color": "yellow",
+   "id": "Rock_Spitter",
+   "regex": "енный пле"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Кусака",
+   "color": "yellow",
+   "id": "Spinesnap",
+   "regex": "^Кусака$"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Ледяной панцирь",
+   "color": "yellow",
+   "id": "Shivershell",
+   "regex": "Ледя"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Мерзкая пасть",
+   "color": "yellow",
+   "id": "Filth_Maw",
+   "regex": "рзка"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Мерзкий мститель",
+   "color": "yellow",
+   "id": "Slimy_Nemesis",
+   "regex": "мсти"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Морской слуга",
+   "color": "yellow",
+   "id": "Brine_Vassal",
+   "regex": "кой слу"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Морской щелкун",
+   "color": "yellow",
+   "id": "Brinecrack",
+   "regex": "щелк"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Мутировавший смотритель",
+   "color": "yellow",
+   "id": "Mutated_Watcher",
+   "regex": "авший смо"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Нечистотник",
+   "color": "yellow",
+   "id": "Sewage_Crawler",
+   "regex": "^Нечистотник$"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Обсидиановый плевун",
+   "color": "yellow",
+   "id": "Obsidian_Eater",
+   "regex": "Обси"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Порождение пророчества",
+   "color": "yellow",
+   "id": "Foreseen_Spawn",
+   "regex": "ние про"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Порождение рая",
+   "color": "yellow",
+   "id": "Genesis_Paradisae",
+   "regex": "ние рая"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Поющая сирена",
+   "color": "yellow",
+   "id": "Singing_Siren",
+   "regex": "Поющ"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Проклятый выродок",
+   "color": "yellow",
+   "id": "Cursed_Spawn",
+   "regex": "ятый выр"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Рак-стрелок",
+   "color": "yellow",
+   "id": "Crustacean_Sniper",
+   "regex": "ак-с"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Свирепый краб",
+   "color": "yellow",
+   "id": "Savage_Crab",
+   "regex": "^Свирепый краб$"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Свита Мервейл",
+   "color": "yellow",
+   "id": "Merveil's_Attendant",
+   "regex": "Свит"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Серное отродье",
+   "color": "yellow",
+   "id": "Sulphurspawn",
+   "regex": "Серно"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Сирена из пророчества",
+   "color": "yellow",
+   "id": "Fated_Siren",
+   "regex": "^Сире"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Скачущий квакун",
+   "color": "yellow",
+   "id": "Vaulting_Croaker",
+   "regex": "Скач"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Слуга Мервейл",
+   "color": "yellow",
+   "id": "Merveil's_Retainer",
+   "regex": "уга Мер"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Сточный ползун",
+   "color": "yellow",
+   "id": "Waste_Lurcher",
+   "regex": "очный пол"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Тёмный моллюск",
+   "color": "yellow",
+   "id": "Swarthy_Mollusc",
+   "regex": "молл"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Химеровый квакун",
+   "color": "yellow",
+   "id": "Chimeric_Croaker",
+   "regex": "меро"
+  },
+  {
+   "family": "Глубины",
+   "group": "Земноводные",
+   "name": "Хромовый квакун",
+   "color": "yellow",
+   "id": "Chrome-infused_Croaker",
+   "regex": "мовый ква"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Царевна выводка",
+   "color": "yellow",
+   "id": "Brood_Princess",
+   "regex": "Царе"
+  },
+  {
+   "family": "Глубины",
+   "group": "Головоногие",
+   "name": "Ядовитый выродок",
+   "color": "yellow",
+   "id": "Venomous_Spawn",
+   "regex": "итый выр"
+  },
+  {
+   "family": "Глубины",
+   "group": "Ракообразные",
+   "name": "Ядовитый нечистотник",
+   "color": "yellow",
+   "id": "Toxic_Crawler",
+   "regex": "тый неч"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Адский лев из развалин",
+   "color": "yellow",
+   "id": "Ruins_Hellion",
+   "regex": "азва"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Адский примат",
+   "color": "yellow",
+   "id": "Stygian_Ape",
+   "regex": "ский при"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Барханный адский лев",
+   "color": "yellow",
+   "id": "Dune_Hellion",
+   "regex": "Барх"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Благословлённый Древним адский лев",
+   "color": "yellow",
+   "id": "Elder-Blessed_Hellion",
+   "regex": "ним адс"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Благословлённый Древним козерог",
+   "color": "yellow",
+   "id": "Elder-Blessed_Goatman",
+   "regex": "ним коз"
+  },
+  {
+   "family": "Леса",
+   "group": "Псовые",
+   "name": "Боевой пёс",
+   "color": "yellow",
+   "id": "War_Hound",
+   "regex": "вой пёс"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Бойцовый бык",
+   "color": "yellow",
+   "id": "Fighting_Bull",
+   "regex": "ойцо"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Бородатый дьявол",
+   "color": "yellow",
+   "id": "Bearded_Devil",
+   "regex": "тый дья"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Бородатый призыватель небес",
+   "color": "yellow",
+   "id": "Bearded_Skycaller",
+   "regex": "небе"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Бородатый шаман",
+   "color": "yellow",
+   "id": "Bearded_Shaman",
+   "regex": "тый шам"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Буйствующий вожак обезьян",
+   "color": "yellow",
+   "id": "Carnage_Chieftain",
+   "regex": "Буйс"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Великие белые кости",
+   "color": "yellow",
+   "id": "The_Great_White_Bones",
+   "regex": "икие"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Великий белый зверь",
+   "color": "yellow",
+   "id": "The_Great_White_Beast",
+   "regex": "кий бел"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Вожак кровавых обезьян",
+   "color": "yellow",
+   "id": "Blood_Chieftain",
+   "regex": "авых"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Вожак-переносчик",
+   "color": "yellow",
+   "id": "Host_Chieftain",
+   "regex": "жак-"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Гигантский крушитель",
+   "color": "yellow",
+   "id": "Colossus_Crusher",
+   "regex": "нтски"
+  },
+  {
+   "family": "Леса",
+   "group": "Псовые",
+   "name": "Гончая очищения",
+   "color": "yellow",
+   "id": "Purge_Hound",
+   "regex": "чая очи"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Горная рысь",
+   "color": "yellow",
+   "id": "Mountain_Lynx",
+   "regex": "Горна"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Горный адский лев",
+   "color": "yellow",
+   "id": "Mountain_Hellion",
+   "regex": "^Горный адский лев$"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Горный адский лев-альфа",
+   "color": "yellow",
+   "id": "Mountain_Hellion_Alpha",
+   "regex": "ный адский лев-"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Горный дьявол",
+   "color": "yellow",
+   "id": "Alpine_Devil",
+   "regex": "рный дья"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Горный шаман",
+   "color": "yellow",
+   "id": "Alpine_Shaman",
+   "regex": "рный шам"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Горящая угроза",
+   "color": "yellow",
+   "id": "The_Burning_Menace",
+   "regex": "оряща"
+  },
+  {
+   "family": "Леса",
+   "group": "Псовые",
+   "name": "Демон-пёс",
+   "color": "yellow",
+   "id": "Pitbull_Demon",
+   "regex": "н-пё"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Дикобразный исполин",
+   "color": "yellow",
+   "id": "Porcupine_Goliath",
+   "regex": "икоб"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Доисторический зверь",
+   "color": "yellow",
+   "id": "Primal_Beast",
+   "regex": "рический зве"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Дьявол холма",
+   "color": "yellow",
+   "id": "Hill_Devil",
+   "regex": "олма"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Жуткий примат",
+   "color": "yellow",
+   "id": "Dread_Primate",
+   "regex": "ткий при"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Завороженный зверь",
+   "color": "yellow",
+   "id": "Enraptured_Beast",
+   "regex": "женный зве"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Заражённый верхолаз",
+   "color": "yellow",
+   "id": "Infested_Tunnelfiend",
+   "regex": "нный вер"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Заражённый медведь",
+   "color": "yellow",
+   "id": "Infested_Ursa",
+   "regex": "ённый мед"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Заражённый примат",
+   "color": "yellow",
+   "id": "Infested_Ape",
+   "regex": "^Заражённый примат$"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Зеркальный исполин",
+   "color": "yellow",
+   "id": "Chrome-touched_Goliath",
+   "regex": "ьный исп"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Искажённый зверь",
+   "color": "yellow",
+   "id": "Corrupted_Beast",
+   "regex": "кажённый зве"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "К'уру",
+   "color": "yellow",
+   "id": "Q'uru",
+   "regex": "К'ур"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Камнеспин",
+   "color": "yellow",
+   "id": "Boulderback",
+   "regex": "мнес"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Козерог",
+   "color": "yellow",
+   "id": "Goatman",
+   "regex": "^Козерог$"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Козерог-заклинатель огня",
+   "color": "yellow",
+   "id": "Goatman_Fire-raiser",
+   "regex": "ог-з"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Кону, Гонитель ветров",
+   "color": "yellow",
+   "id": "Konu,_Maker_of_Wind",
+   "regex": "Кону"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Косматая образина",
+   "color": "yellow",
+   "id": "Shaggy_Monstrosity",
+   "regex": "Косм"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Костолом",
+   "color": "yellow",
+   "id": "Bone_Cruncher",
+   "regex": "^Костолом$"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Костяк зверя",
+   "color": "yellow",
+   "id": "Skeletal_Beast",
+   "regex": "тяк зве"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Кровавый погонщик",
+   "color": "yellow",
+   "id": "Blood_Morpher",
+   "regex": "вый пог"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Кровавый примат",
+   "color": "yellow",
+   "id": "Blood_Ape",
+   "regex": "^Кровавый прим"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Кровавый усыпитель",
+   "color": "yellow",
+   "id": "Blood_Stasis_",
+   "regex": "усып"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Крушитель",
+   "color": "yellow",
+   "id": "Armour_Cruncher",
+   "regex": "^Круш"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Лавинный всадник",
+   "color": "yellow",
+   "id": "Avalanche_Rider",
+   "regex": "авин"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Лесной зверь",
+   "color": "yellow",
+   "id": "Forest_Beast",
+   "regex": "ной зве"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Лесной медведь",
+   "color": "yellow",
+   "id": "Woods_Ursa",
+   "regex": "ной мед"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Лохматый костолом",
+   "color": "yellow",
+   "id": "Hairy_Bonecruncher",
+   "regex": "Лохм"
+  },
+  {
+   "family": "Леса",
+   "group": "Псовые",
+   "name": "Морозный волк",
+   "color": "yellow",
+   "id": "Freezing_Wolf",
+   "regex": "зный вол"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Мутировавший вожак обезьян",
+   "color": "yellow",
+   "id": "Mutated_Chieftain",
+   "regex": "авший вожак обе"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Мутировавший жарошкур",
+   "color": "yellow",
+   "id": "Mutated_Flamebeast",
+   "regex": "авший жар"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Огненный адский лев",
+   "color": "yellow",
+   "id": "Flame_Hellion",
+   "regex": "^Огненный адский лев$"
+  },
+  {
+   "family": "Леса",
+   "group": "Псовые",
+   "name": "Огненный пёс",
+   "color": "yellow",
+   "id": "Fury_Hound",
+   "regex": "ный пёс"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Остов заражённого зверя",
+   "color": "yellow",
+   "id": "Risen_Infested_Beast",
+   "regex": "ённог"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Падучий медведь",
+   "color": "yellow",
+   "id": "Plummeting_Ursa",
+   "regex": "Паду"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Пасущийся телец",
+   "color": "yellow",
+   "id": "Grazing_Taurus",
+   "regex": "Пасу"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Пещерный зверь",
+   "color": "yellow",
+   "id": "Cave_Beast",
+   "regex": "рный зве"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Пленённый адский лев",
+   "color": "yellow",
+   "id": "Shackled_Hellion",
+   "regex": "Пленё"
+  },
+  {
+   "family": "Леса",
+   "group": "Кошачьи",
+   "name": "Порабощенный адский лев",
+   "color": "yellow",
+   "id": "Enslaved_Hellion",
+   "regex": "боще"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Примат убийца",
+   "color": "yellow",
+   "id": "Carnage_Ape",
+   "regex": "мат уби"
+  },
+  {
+   "family": "Леса",
+   "group": "Псовые",
+   "name": "Снежный волк",
+   "color": "yellow",
+   "id": "Snow_Wolf",
+   "regex": "жный вол"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Страж кургана",
+   "color": "yellow",
+   "id": "Guardian_of_the_Mound",
+   "regex": "кург"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Тиранурсус Максимус",
+   "color": "yellow",
+   "id": "Tyrannursus_Maximus",
+   "regex": "Тира"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Холмовой примат",
+   "color": "yellow",
+   "id": "Barrow_Ape",
+   "regex": "олмо"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Хромовый исполин",
+   "color": "yellow",
+   "id": "Chrome-infused_Goliath",
+   "regex": "вый исп"
+  },
+  {
+   "family": "Леса",
+   "group": "Медвежьи",
+   "name": "Чащобная громадина",
+   "color": "yellow",
+   "id": "Thicket_Hulk",
+   "regex": "Чащо"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Чертополох",
+   "color": "yellow",
+   "id": "Thistlesage",
+   "regex": "Черт"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Шаман козерогов",
+   "color": "yellow",
+   "id": "Goatman_Shaman",
+   "regex": "ман коз"
+  },
+  {
+   "family": "Леса",
+   "group": "Приматы",
+   "name": "Шиак, Собиратель туч",
+   "color": "yellow",
+   "id": "Sheaq,_Maker_of_Floods",
+   "regex": "Шиак"
+  },
+  {
+   "family": "Леса",
+   "group": "Необычные",
+   "name": "Шипастый страж",
+   "color": "yellow",
+   "id": "Bladeback_Guardian",
+   "regex": "стый стр"
+  },
+  {
+   "family": "Леса",
+   "group": "Псовые",
+   "name": "Яростная гончая",
+   "color": "yellow",
+   "id": "Vicious_Hound",
+   "regex": "стна"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Беглый рекс",
+   "color": "yellow",
+   "id": "Escaped_Rhex",
+   "regex": "Бегл"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Безмозглый мусорщик",
+   "color": "yellow",
+   "id": "Mindless_Scavenger",
+   "regex": "мусо"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Благословленная Древним кобра",
+   "color": "yellow",
+   "id": "Elder-Blessed_Cobra",
+   "regex": "овле"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Благословлённый Древним роа",
+   "color": "yellow",
+   "id": "Elder-Blessed_Rhoa",
+   "regex": "ним роа"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Благословлённый Древним рыгатель",
+   "color": "yellow",
+   "id": "Elder-Blessed_Retch",
+   "regex": "ним рыг"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Василиск Каменноугольный Часовой-пандемоний",
+   "color": "yellow",
+   "id": "The_Basilisk",
+   "regex": "нноу"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Всеядный гриф",
+   "color": "yellow",
+   "id": "Scavenging_Vulture",
+   "regex": "Всея"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Глазохват",
+   "color": "yellow",
+   "id": "Eyepecker",
+   "regex": "лазо"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Гниющий гриф",
+   "color": "yellow",
+   "id": "Rotting_Vulture",
+   "regex": "щий гри"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Демон-задира",
+   "color": "yellow",
+   "id": "Rooster_Demon",
+   "regex": "он-з"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Дикий кокатрикс",
+   "color": "yellow",
+   "id": "Feral_Fowl",
+   "regex": "кий кок"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Дикий рекс",
+   "color": "yellow",
+   "id": "Wild_Rhex",
+   "regex": "кий рек"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Дикий ящер",
+   "color": "yellow",
+   "id": "Wild_Chimeral",
+   "regex": "икий яще"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Доисторический роа",
+   "color": "yellow",
+   "id": "Primordial_Rhoa",
+   "regex": "кий роа"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Заражённый змей",
+   "color": "yellow",
+   "id": "Infested_Serpent",
+   "regex": "ённый зме"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Заражённый роа",
+   "color": "yellow",
+   "id": "Infested_Rhoa",
+   "regex": "^Заражённый роа$"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Зеркальный ящер",
+   "color": "yellow",
+   "id": "Chrome-touched_Chimeral",
+   "regex": "ьный яще"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Змей-переносчик",
+   "color": "yellow",
+   "id": "Host_Cobra",
+   "regex": "мей-"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Игольчатая кобра",
+   "color": "yellow",
+   "id": "Bramble_Cobra",
+   "regex": "^Игольчата"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Инти Кроваволунный",
+   "color": "yellow",
+   "id": "Inti_of_the_Blood_Moon",
+   "regex": "ваво"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Искажённый роа",
+   "color": "yellow",
+   "id": "Corrupted_Rhoa",
+   "regex": "кажённый роа"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Исковерканный ящер",
+   "color": "yellow",
+   "id": "Twisted_Chimeral",
+   "regex": "канны"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Исчадие-задира",
+   "color": "yellow",
+   "id": "Rooster_Fiend",
+   "regex": "дие-"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Кислотный ползун",
+   "color": "yellow",
+   "id": "Acid_Slitherer",
+   "regex": "лотный пол"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Когтистый лучник",
+   "color": "yellow",
+   "id": "Talon_Archer",
+   "regex": "тый луч"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Колючюй змей",
+   "color": "yellow",
+   "id": "Barb_Serpent",
+   "regex": "лючю"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Костяной роа",
+   "color": "yellow",
+   "id": "Bone_Rhoa",
+   "regex": "^Костяной роа$"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Лесной аспид",
+   "color": "yellow",
+   "id": "Glade_Mamba",
+   "regex": "ной асп"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Мутировавший аспид",
+   "color": "yellow",
+   "id": "Mutated_Adder",
+   "regex": "ший асп"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Мутировавший роа",
+   "color": "yellow",
+   "id": "Mutated_Rhoa",
+   "regex": "ший роа"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Ненасытный падальщик",
+   "color": "yellow",
+   "id": "Gluttonous_Gull",
+   "regex": "адал"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Ночной уж",
+   "color": "yellow",
+   "id": "Night_Adder",
+   "regex": "^Ночной уж$"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Одичавший ящер",
+   "color": "yellow",
+   "id": "Feral_Chimeral",
+   "regex": "дича"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Пернатый рыгатель",
+   "color": "yellow",
+   "id": "Avian_Retch",
+   "regex": "тый рыг"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Пернатый ящер",
+   "color": "yellow",
+   "id": "Plumed_Chimeral",
+   "regex": "тый яще"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Песчаный змей",
+   "color": "yellow",
+   "id": "Sand_Serpent",
+   "regex": "аный зме"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Райский вожак",
+   "color": "yellow",
+   "id": "Alpha_Paradisae",
+   "regex": "ский вож"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Рекс-детёныш",
+   "color": "yellow",
+   "id": "Adolescent_Rhex",
+   "regex": "кс-д"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Роа-самец",
+   "color": "yellow",
+   "id": "Tercel_Rhoa",
+   "regex": "а-са"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Самка роа",
+   "color": "yellow",
+   "id": "Rhoa_Mare",
+   "regex": "Самк"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Созревший рекс",
+   "color": "yellow",
+   "id": "Maternal_Rhex",
+   "regex": "Созр"
+  },
+  {
+   "family": "Пески",
+   "group": "Пернатые",
+   "name": "Тёмный бегун",
+   "color": "yellow",
+   "id": "Murk_Runner",
+   "regex": "^Тёмный бег"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Уж-переносчик",
+   "color": "yellow",
+   "id": "Host_Adder",
+   "regex": "Уж-п"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Хромовый ящер",
+   "color": "yellow",
+   "id": "Chrome-infused_Chimeral",
+   "regex": "вый яще"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Шипастый змей",
+   "color": "yellow",
+   "id": "Spine_Serpent",
+   "regex": "тый зме"
+  },
+  {
+   "family": "Пески",
+   "group": "Пресмыкающиеся",
+   "name": "Шипоносец",
+   "color": "yellow",
+   "id": "Thornrunner",
+   "regex": "ипон"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Веретянщик",
+   "color": "yellow",
+   "id": "Spindle_Spider",
+   "regex": "Вере"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Гибридный арахнид",
+   "color": "yellow",
+   "id": "Hybrid_Arachnid",
+   "regex": "^Гибридный арахнид$"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Грязевой норовик",
+   "color": "yellow",
+   "id": "Dirt_Scrabbler",
+   "regex": "язев"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Дочь Аракаали",
+   "color": "yellow",
+   "id": "Arakaali's_Daughter",
+   "regex": "очь Ара"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Древний пожиратель",
+   "color": "yellow",
+   "id": "Ancient_Devourer",
+   "regex": "ний пож"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Едкий арахнид",
+   "color": "yellow",
+   "id": "Scalding_Arachnid",
+   "regex": "кий ара"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Завороженный арахнид",
+   "color": "yellow",
+   "id": "Enraptured_Arachnid",
+   "regex": "женный ара"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Заражённый арахнид",
+   "color": "yellow",
+   "id": "Corrupted_Arach",
+   "regex": "ённый ара"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Заражённый легколап",
+   "color": "yellow",
+   "id": "Infested_Skitterer",
+   "regex": "нный лег"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Зарывающийся птицеед",
+   "color": "yellow",
+   "id": "Buried_Tarantula",
+   "regex": "Зары"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Затянутый паутиной паук",
+   "color": "yellow",
+   "id": "Webbed_Spider",
+   "regex": "Затя"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Изуродованный арахнид",
+   "color": "yellow",
+   "id": "Mutant_Arach",
+   "regex": "Изур"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Лабиринтный паутинник",
+   "color": "yellow",
+   "id": "Maze_Webspinner",
+   "regex": "тный паут"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Лабиринтный паучок",
+   "color": "yellow",
+   "id": "Maze_Hatchling",
+   "regex": "аучо"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Матка трупоедов",
+   "color": "yellow",
+   "id": "Carrion_Queen",
+   "regex": "Матк"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Мать роя",
+   "color": "yellow",
+   "id": "Mother_of_the_Swarm",
+   "regex": "ать роя"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Мерзкий жук",
+   "color": "yellow",
+   "id": "Carrion_Swarmer",
+   "regex": "кий жук"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Мерзкий копатель",
+   "color": "yellow",
+   "id": "Carrion_Burrower",
+   "regex": "кий коп"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Могильный охотник",
+   "color": "yellow",
+   "id": "Crypt_Ambusher",
+   "regex": "Моги"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Мрачный птицеед",
+   "color": "yellow",
+   "id": "Brooding_Tarantula",
+   "regex": "чный пти"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Отравленный арахнид",
+   "color": "yellow",
+   "id": "Diseased_Arachnid",
+   "regex": "травл"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Отшельник ваал",
+   "color": "yellow",
+   "id": "Vaal_Recluse",
+   "regex": "ьник ваа"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Паразит",
+   "color": "yellow",
+   "id": "Parasite",
+   "regex": "^Паразит$"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Паразит-плевун",
+   "color": "yellow",
+   "id": "Spitting_Parasite",
+   "regex": "зит-"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Песчаный быстроног",
+   "color": "yellow",
+   "id": "Sand_Skitterer",
+   "regex": "ный быс"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Песчаный прыгун",
+   "color": "yellow",
+   "id": "Sand_Leaper",
+   "regex": "аный пры"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Песчаный скорпион",
+   "color": "yellow",
+   "id": "Sand_Scorpion",
+   "regex": "аный ско"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Пещерный легколап",
+   "color": "yellow",
+   "id": "Cave_Skitterer",
+   "regex": "рный легк"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Пластинчатый паразит",
+   "color": "yellow",
+   "id": "Plated_Parasite",
+   "regex": "тинч"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Подземельный ткач",
+   "color": "yellow",
+   "id": "Crypt_Weaver",
+   "regex": "земе"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Пожиратель",
+   "color": "yellow",
+   "id": "Devourer",
+   "regex": "^Пожиратель$"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Прыгающий паук",
+   "color": "yellow",
+   "id": "Leaping_Spider",
+   "regex": "^Прыга"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Пыльный норовик",
+   "color": "yellow",
+   "id": "Dust_Scrabbler",
+   "regex": "Пыль"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Серный скорпион",
+   "color": "yellow",
+   "id": "Sulphuric_Scorpion",
+   "regex": "Серны"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Синтик, Неотвратимый",
+   "color": "yellow",
+   "id": "Cintiq,_the_Inescapable",
+   "regex": "нтик"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Солнцеликая царица",
+   "color": "yellow",
+   "id": "The_Sunburst_Queen",
+   "regex": "нцел"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Сточник",
+   "color": "yellow",
+   "id": "Scum_Crawler",
+   "regex": "очни"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Таинственный пожиратель",
+   "color": "yellow",
+   "id": "Mystic_Devourer",
+   "regex": "Таин"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Ужасный паразит",
+   "color": "yellow",
+   "id": "Vicious_Parasite",
+   "regex": "сный пар"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Хищный скорпион",
+   "color": "yellow",
+   "id": "Predatory_Scorpion",
+   "regex": "щный ско"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Чёрная смерть",
+   "color": "yellow",
+   "id": "Black_Death",
+   "regex": "^Чёрная смерть$"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Чернопряд",
+   "color": "yellow",
+   "id": "Ink_Spinner",
+   "regex": "^Черноп"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Чёрный скорпион",
+   "color": "yellow",
+   "id": "Black_Scorpion",
+   "regex": "ёрный ско"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Чумной арахнид",
+   "color": "yellow",
+   "id": "Plagued_Arachnid",
+   "regex": "^Чумной арахнид$"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Насекомые",
+   "name": "Ядовитый паразит",
+   "color": "yellow",
+   "id": "Poisonous_Parasite",
+   "regex": "итый пар"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Ядовитый паук",
+   "color": "yellow",
+   "id": "Virulent_Spider",
+   "regex": "^Ядовитый пау"
+  },
+  {
+   "family": "Пещеры",
+   "group": "Паукообразные",
+   "name": "Ядовитый птицеед",
+   "color": "yellow",
+   "id": "Noxious_Tarantula",
+   "regex": "тый пти"
   }
  ],
  "recipes": [

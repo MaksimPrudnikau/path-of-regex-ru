@@ -1,6 +1,6 @@
 import { type Accessor, createContext } from "solid-js";
 import type { ProfileControls } from "~/components/profile";
-import type { Beast } from "../data";
+import type { Beast, BeastColor } from "../data";
 import type { Currency } from "~/components/price/currency";
 import type { ItemMatchMode, ItemSearchSelection } from "~/lib/buildItemSearchBatches";
 
@@ -12,6 +12,7 @@ export type BestiaryStore = {
   listMatchMode: ItemMatchMode;
   listSelection: ItemSearchSelection;
   currency: Currency;
+  colors: BeastColor[];
   group: string;
   family: string;
   minChaos: number | null;
@@ -27,6 +28,10 @@ export type Context = ProfileControls & {
   batchIndex: Accessor<number>;
   setBatchIndex: (index: number) => void;
   visibleBeasts: Accessor<Beast[]>;
+  isBeastAvailable: (id: string) => boolean;
+  showYellowBeasts: Accessor<boolean>;
+  availableGroups: Accessor<string[]>;
+  availableFamilies: Accessor<string[]>;
   tab: Accessor<BestiaryTab>;
   setTab: (tab: BestiaryTab) => void;
   setListMatchMode: (mode: ItemMatchMode) => void;
@@ -47,6 +52,7 @@ export const BestiaryContext = createContext<Context>({} as unknown as Context);
 
 export function initialBestiaryState(): BestiaryStore {
   return {
+    colors: ["red", "yellow"],
     currency: "chaos",
     exclude: false,
     family: "",

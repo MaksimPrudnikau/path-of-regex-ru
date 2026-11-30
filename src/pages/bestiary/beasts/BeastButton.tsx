@@ -16,8 +16,8 @@ export function BeastButton(props: Props) {
   return (
     <button
       aria-pressed={isActive()}
-      class="btn btn-sm btn-error h-12 gap-2 text-left"
-      classList={{ "btn-soft": !isActive() }}
+      class="btn btn-sm h-12 gap-2 text-left"
+      classList={{ "btn-soft": !isActive(), "btn-error": props.beast.color === "red", "btn-warning": props.beast.color === "yellow" }}
       onClick={() => toggleBeast(props.beast.id)}
       title={[props.beast.group, usage()].filter(Boolean).join("\n")}
       type="button"

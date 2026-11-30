@@ -11,13 +11,15 @@ export type PriceSnapshot = {
 };
 
 export function pricesOf(snapshotData: PriceSnapshot, league: string): League["prices"] {
-  const leagues = snapshotData.leagues;
-  return (leagues.find((item) => item.name === league) ?? leagues[0])?.prices ?? {};
+  return pricesForLeague(snapshotData, league)?.prices ?? {};
 }
 
 export function divineChaosOf(snapshotData: PriceSnapshot, league: string): number | null {
-  const leagues = snapshotData.leagues;
-  return (leagues.find((item) => item.name === league) ?? leagues[0])?.divineChaos ?? null;
+  return pricesForLeague(snapshotData, league)?.divineChaos ?? null;
+}
+
+function pricesForLeague(snapshotData: PriceSnapshot, league: string): League | undefined {
+  return league === "" ? snapshotData.leagues[0] : snapshotData.leagues.find((item) => item.name === league);
 }
 
 export function formatChaos(price: number): string {

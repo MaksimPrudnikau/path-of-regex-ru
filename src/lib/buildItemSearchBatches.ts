@@ -10,7 +10,8 @@ export function buildItemSearchBatches(
   matchMode: ItemMatchMode = "any",
 ): string[] {
   const includeTerms = termsOf(selection.include, sortedItems);
-  const excludeTerm = selection.exclude.length === 0 ? "" : searchTerm(termsOf(selection.exclude, sortedItems), true);
+  const excludeTerms = termsOf(selection.exclude, sortedItems);
+  const excludeTerm = excludeTerms.length === 0 ? "" : searchTerm(excludeTerms, true);
   if (includeTerms.length === 0) return excludeTerm === "" ? [] : [excludeTerm];
   if (matchMode === "all") return [[...includeTerms.map((term) => searchTerm([term], false)), excludeTerm].filter(Boolean).join(" ")];
 

@@ -6,7 +6,7 @@ export function sortByPrice(list: Beast[], prices: League["prices"]): Beast[] {
   return list.toSorted((a, b) => (prices[b.id] ?? -1) - (prices[a.id] ?? -1) || a.name.localeCompare(b.name, "ru"));
 }
 
-export function matchesFilters(beast: Beast, state: BestiaryStore): boolean {
+export function matchesFilters(beast: Beast, state: Pick<BestiaryStore, "group" | "family">): boolean {
   return (
     (state.group === "" || beast.group === state.group) &&
     (state.family === "" || beast.family === state.family)

@@ -3,7 +3,7 @@ import { usePageLeague } from "~/components/league";
 import { createProfileActions } from "~/components/profile";
 import { PriceControlsContext } from "~/components/price";
 import { priceSteps } from "~/components/price/priceSteps";
-import { beasts } from "../data";
+import { beasts, families, groups } from "../data";
 import type { Currency } from "~/components/price/currency";
 import { divineChaosOf, type PriceSnapshot, pricesOf } from "~/lib/prices";
 import { buildItemSearchBatches } from "~/lib/buildItemSearchBatches";
@@ -25,8 +25,21 @@ export function BestiaryContextProvider(props: ParentProps<{ prices: PriceSnapsh
   const divineChaos = createMemo(() => divineChaosOf(props.prices, league()));
   const currency = createMemo<Currency>(() => (state().currency === "divine" && divineChaos() !== null ? "divine" : "chaos"));
   const chaosPerUnit = createMemo(() => (currency() === "divine" ? (divineChaos() ?? 1) : 1));
-  const sortedBeasts = createMemo(() => sortByPrice(beasts, prices()));
-  const visibleBeasts = createMemo(() => sortedBeasts().filter((beast) => matchesFilters(beast, state())));
+  const showYellowBeasts = () => league() === "Standard";
+  const leagueBeasts = createMemo(() => showYellowBeasts() ? beasts : beasts.filter((beast) => beast.color === "red"));
+  const availableIds = createMemo(() => new Set(leagueBeasts().map((beast) => beast.id)));
+  const availableGroups = createMemo(() => groups.filter((group) => leagueBeasts().some((beast) => beast.group === group)));
+  const availableFamilies = createMemo(() => families.filter((family) => leagueBeasts().some((beast) => beast.family === family)));
+  const sortedBeasts = createMemo(() => sortByPrice(leagueBeasts(), prices()));
+  const visibleBeasts = createMemo(() => {
+    const { colors, family, group } = state();
+    const filters = {
+      family: availableFamilies().includes(family) ? family : "",
+      group: availableGroups().includes(group) ? group : "",
+    };
+    return sortedBeasts().filter((beast) =>
+      matchesFilters(beast, filters) && (!showYellowBeasts() || colors.includes(beast.color)));
+  });
   const batches = createMemo(() => tab() === "recipes"
     ? buildBestiaryBatches(state(), sortedBeasts(), MAX_REGEX_LENGTH)
     : buildItemSearchBatches(state().listSelection, sortedBeasts(), MAX_REGEX_LENGTH, state().listMatchMode));
@@ -35,16 +48,17 @@ export function BestiaryContextProvider(props: ParentProps<{ prices: PriceSnapsh
   const steps = createMemo(() => priceSteps(visibleBeasts().map((beast) => prices()[beast.id])));
 
   const update = (patch: Partial<BestiaryStore>) => saved.setProfiles(saved.currentName(), patch);
+  const unavailableIds = (ids: string[]) => ids.filter((id) => !availableIds().has(id));
   const applyFilters = (patch: Partial<BestiaryStore>) =>
     batch(() => {
       update(patch);
       if (state().minChaos === null && state().maxChaos === null) return;
       const inRange = visibleBeasts().filter((beast) => isInPriceRange(prices()[beast.id], state())).map((beast) => beast.id);
       if (tab() === "recipes") {
-        update({ selected: inRange });
+        update({ selected: [...unavailableIds(state().selected), ...inRange] });
       } else {
-        const { exclude } = state().listSelection;
-        update({ listSelection: { exclude, include: inRange.filter((id) => !exclude.includes(id)) } });
+        const { exclude, include } = state().listSelection;
+        update({ listSelection: { exclude, include: [...unavailableIds(include), ...inRange.filter((id) => !exclude.includes(id))] } });
       }
       setBatchIndex(0);
     });
@@ -58,12 +72,15 @@ export function BestiaryContextProvider(props: ParentProps<{ prices: PriceSnapsh
       value={{
         ...createProfileActions(saved, initialBestiaryState),
         applyFilters,
+        availableFamilies,
+        availableGroups,
         batches,
         batchIndex: currentBatch,
         chaosPerUnit,
         currency,
         currentProfileName: saved.currentName,
         divineChaos,
+        isBeastAvailable: (id) => availableIds().has(id),
         isSelected: (id) => selectedIds().has(id),
         priceOf: (id) => prices()[id],
         profileNames: () => Object.keys(saved.profiles),
@@ -88,6 +105,7 @@ export function BestiaryContextProvider(props: ParentProps<{ prices: PriceSnapsh
           setTab(next);
           setBatchIndex(0);
         }),
+        showYellowBeasts,
         state,
         tab,
         toggleBeast: (id) => selectBeasts([id], !selectedIds().has(id)),

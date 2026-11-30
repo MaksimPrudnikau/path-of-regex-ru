@@ -32,12 +32,13 @@ export function writeSavedProfiles(serialized: string) {
 function withDefaults(profiles: Record<string, unknown>): Record<string, BestiaryStore> {
   return Object.fromEntries(
     Object.entries(profiles).map(([name, profile]) => {
-      const { colors: _colors, ...fields } = isRecord(profile) ? profile : {};
+      const fields = isRecord(profile) ? profile : {};
       const state = { ...initialBestiaryState(), ...fields };
       const selection = isRecord(fields.listSelection) ? fields.listSelection : {};
       const excluded = knownBeastIds(selection.exclude);
       return [name, {
         ...state,
+        colors: Array.isArray(state.colors) ? state.colors.filter((color) => color === "red" || color === "yellow") : initialBestiaryState().colors,
         family: families.includes(state.family) ? state.family : "",
         group: groups.includes(state.group) ? state.group : "",
         listMatchMode: fields.listMatchMode === "all" ? "all" : "any",

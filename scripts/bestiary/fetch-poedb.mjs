@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { CORPUS_FILE, corpusNames, saveBestiary, shortestUniqueRegex } from "./lib.mjs";
+import { CORPUS_FILE, corpusNames, loadBestiary, saveBestiary, shortestUniqueRegex } from "./lib.mjs";
 import { bestiaryModNames, fetchPage, monsterNames, parseBeast, parseRecipes, poedbUrl, recipeBeastIds } from "./poedb.mjs";
 
 const recipeRows = recipeBeastIds(await fetchPoedb("Bestiary_Recipe", "us"));
@@ -28,13 +28,14 @@ const corpus = {
 mkdirSync(new URL(".", CORPUS_FILE), { recursive: true });
 writeFileSync(CORPUS_FILE, `${JSON.stringify(corpus, null, 1)}\n`);
 
-const list = [...beasts.values()];
+const yellow = loadBestiary().beasts.filter((beast) => beast.color === "yellow" && !beasts.has(beast.id));
+const list = [...beasts.values(), ...yellow];
 const names = corpusNames(corpus, list);
 for (const beast of list) beast.regex = shortestUniqueRegex(beast.name, names);
-list.sort((a, b) => a.family.localeCompare(b.family, "ru") || a.name.localeCompare(b.name, "ru"));
+list.sort((a, b) => a.color.localeCompare(b.color) || a.family.localeCompare(b.family, "ru") || a.name.localeCompare(b.name, "ru"));
 saveBestiary({ beasts: list, recipes });
 
-console.log(`красных зверей: ${list.length}, рецептов: ${recipes.length}, имён в эталоне: ${names.size}`);
+console.log(`красных зверей: ${beasts.size}, жёлтых для Standard: ${yellow.length}, рецептов: ${recipes.length}, имён в эталоне: ${names.size}`);
 
 function redBeastIds() {
   return [...new Set([...recipeRows.flat(), ...recipes.flatMap((recipe) => recipe.beasts)])];
