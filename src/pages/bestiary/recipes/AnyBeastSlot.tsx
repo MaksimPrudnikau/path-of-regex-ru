@@ -1,6 +1,6 @@
 export function AnyBeastSlot() {
   return (
-    <span class="center size-6 shrink-0 rounded-full border border-dashed border-warning text-warning">
+    <span class="center size-6 shrink-0 rounded-full border border-dashed border-error text-error">
       <svg aria-hidden="true" class="size-3.5" fill="currentColor" viewBox="0 0 24 24">
         <ellipse cx="5" cy="10" rx="2.2" ry="2.8" />
         <ellipse cx="9.5" cy="5.5" rx="2.2" ry="2.8" />

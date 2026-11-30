@@ -82,7 +82,7 @@
    "id": "timeless-eternal-emblem",
    "name": "Вневременной знак Вечных",
    "tab": "general",
-   "regex": "нак Веч"
+   "regex": "^Вневременной знак Веч"
   },
   {
    "icon": "https://web.poecdn.com/gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9LYXJ1aUZyYWdtZW50Iiwic2NhbGUiOjF9XQ/c616b0ee65/KaruiFragment.png",

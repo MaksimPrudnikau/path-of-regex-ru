@@ -14,9 +14,7 @@ export const SERVICE_LINES = [
   "Неопознано",
 ];
 
-const MIN_PART_LENGTH = 4;
-const MIN_WORD_PART_LENGTH = 3;
-const MAX_REPORTED_CONFLICTS = 3;
+const ADJECTIVE_ENDING = /(ый|ий|ой)(ся)?$/;
 
 export function loadVendors() {
   return JSON.parse(readFileSync(VENDORS_FILE, "utf8"));
@@ -30,71 +28,47 @@ export function loadCorpus() {
   return JSON.parse(readFileSync(CORPUS_FILE, "utf8"));
 }
 
-export function corpusLines(corpus) {
-  return [...new Set([...corpus.classLines, ...corpus.bases, ...corpus.modLines, ...corpus.affixes.flat(), ...SERVICE_LINES])];
+export function skeleton(line) {
+  return line.replace(/\(\d+(?:\.\d+)?—\d+(?:\.\d+)?\)|\d+(?:\.\d+)?/g, "#");
 }
 
-export function coverRegex(targets, lines) {
-  const others = lines.filter((line) => !targets.includes(line)).map((line) => line.toLowerCase());
-  const candidates = targets.flatMap((target) => candidatesOf(target, others));
-  const uncovered = new Set(targets);
-  const chosen = [];
-  while (uncovered.size > 0) {
-    const best = bestCandidate(candidates, uncovered);
-    if (best === undefined) return undefined;
-    chosen.push(best.regex);
-    for (const target of best.covers) uncovered.delete(target);
-  }
-  return chosen.join("|");
+export function classLine(name) {
+  return `Класс предмета: ${name}`;
 }
 
-export function regexProblems(regex, targets, lines) {
-  const problems = [];
-  for (const flags of ["m", "im"]) {
-    const pattern = new RegExp(regex, flags);
-    const missed = targets.filter((target) => !pattern.test(target));
-    if (missed.length > 0) problems.push(`не находит (${flags}): ${quoted(missed)}`);
-  }
-  const insensitive = new RegExp(regex, "im");
-  const conflicts = lines.filter((line) => !targets.includes(line) && insensitive.test(line));
-  if (conflicts.length > 0) problems.push(`совпадает с чужим текстом (${conflicts.length}): ${quoted(conflicts)}`);
-  return problems;
+export function affixStem(tier, affix) {
+  return affix === "prefix" ? tier.name.replace(ADJECTIVE_ENDING, "") : tier.name;
 }
 
-function candidatesOf(target, others) {
-  const lower = target.toLowerCase();
-  const found = [];
-  for (let start = 0; start < lower.length; start++) {
-    for (let end = start + MIN_PART_LENGTH; end <= lower.length; end++) {
-      const part = lower.slice(start, end);
-      if (part.includes("#") || hasShortWordPart(part)) continue;
-      if (others.every((other) => !other.includes(part))) found.push({ part, text: target.slice(start, end) });
-    }
-  }
-  return found;
+export function affixForms(tier, affix) {
+  const match = ADJECTIVE_ENDING.exec(tier.name);
+  if (affix === "suffix" || match === null) return [tier.name];
+  const stem = affixStem(tier, affix);
+  const reflexive = match[2] ?? "";
+  return [...new Set(adjectiveEndings(stem, match[1]).map((ending) => `${stem}${ending}${reflexive}`))];
 }
 
-function bestCandidate(candidates, uncovered) {
-  let best;
-  for (const candidate of candidates) {
-    const covers = [...uncovered].filter((target) => target.toLowerCase().includes(candidate.part));
-    if (covers.length === 0) continue;
-    const regex = escapeRegex(candidate.text);
-    const isBetter = !best || covers.length > best.covers.length || (covers.length === best.covers.length && regex.length < best.regex.length);
-    if (isBetter) best = { covers, regex };
-  }
-  return best;
+function adjectiveEndings(stem, masculine) {
+  const last = stem.at(-1);
+  const isVelar = "гкх".includes(last);
+  const isSibilant = "жшщч".includes(last);
+  if (masculine === "ый") return ["ый", "ая", "ое", "ые"];
+  if (masculine === "ой") return ["ой", "ая", "ое", isVelar || isSibilant ? "ие" : "ые"];
+  if (isVelar) return ["ий", "ая", "ое", "ие"];
+  if (isSibilant) return ["ий", "ая", "ее", "ие"];
+  return ["ий", "яя", "ее", "ие"];
 }
 
-function hasShortWordPart(part) {
-  const words = part.split(/[\s,]+/);
-  return words.length > 1 && [words[0], words.at(-1) ?? ""].some((word) => word.length < MIN_WORD_PART_LENGTH);
+export function baseEndings(vendors, tier) {
+  const bases = vendors.bases.filter((base) => base.groups.some((group) => tier.groups.includes(group)));
+  return [...new Set(bases.map((base) => base.name.slice(-2)))];
 }
 
-function escapeRegex(text) {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function quoted(lines) {
-  return lines.slice(0, MAX_REPORTED_CONFLICTS).map((line) => `«${line}»`).join(", ");
-}
+export const owners = {
+  base: (base) => `base:${base.id}`,
+  class: (id) => `class:${id}`,
+  classLine: (id) => `class-line:${id}`,
+  mod: (mod) => `mod:${mod.id}`,
+  modLine: (mod, index) => `mod-line:${mod.id}:${index}`,
+  tier: (mod, tier) => `tier:${mod.affix}:${tier.name}`,
+};

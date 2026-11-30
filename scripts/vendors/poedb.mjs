@@ -1,64 +1,82 @@
 import { decode } from "../bestiary/poedb.mjs";
-import { parseBases, parseModsView } from "../flasks/poedb.mjs";
-
-export const WEAPON_PAGES = [
-  "One_Hand_Axes",
-  "Two_Hand_Axes",
-  "One_Hand_Maces",
-  "Two_Hand_Maces",
-  "One_Hand_Swords",
-  "Thrusting_One_Hand_Swords",
-  "Two_Hand_Swords",
-  "Staves",
-  "Warstaves",
-  "Sceptres",
-  "Claws",
-  "Bows",
-  "Wands",
-  "Daggers",
-  "Rune_Daggers",
-];
+import { baseIcons, baseLevels, parseBases, parseModsView } from "../flasks/poedb.mjs";
 
 const ATTRIBUTES = ["str", "dex", "int", "str_dex", "str_int", "dex_int"];
-export const BOOTS_PAGES = ATTRIBUTES.map((attribute) => `Boots_${attribute}`);
-export const ARMOUR_PAGES = [
-  ...BOOTS_PAGES,
-  ...["Gloves", "Helmets", "Body_Armours", "Shields"].flatMap((kind) => ATTRIBUTES.map((attribute) => `${kind}_${attribute}`)),
-  "Rings",
-  "Amulets",
-  "Belts",
-  "Quivers",
+
+export const CLASSES = [
+  weapon("One_Hand_Axes", "Одноручные топоры", "one"),
+  weapon("Two_Hand_Axes", "Двуручные топоры", "two"),
+  weapon("One_Hand_Maces", "Одноручные булавы", "one"),
+  weapon("Two_Hand_Maces", "Двуручные булавы", "two"),
+  weapon("One_Hand_Swords", "Одноручные мечи", "one"),
+  weapon("Thrusting_One_Hand_Swords", "Шпаги", "one"),
+  weapon("Two_Hand_Swords", "Двуручные мечи", "two"),
+  weapon("Staves", "Посохи", "two"),
+  weapon("Warstaves", "Воинские посохи", "two"),
+  weapon("Sceptres", "Скипетры", "one"),
+  weapon("Claws", "Когти", "one"),
+  weapon("Bows", "Луки", "two"),
+  weapon("Wands", "Жезлы", "one"),
+  weapon("Daggers", "Кинжалы", "one"),
+  weapon("Rune_Daggers", "Рунические кинжалы", "one"),
+  armour("Body_Armours", "Нательные доспехи"),
+  armour("Helmets", "Шлемы"),
+  armour("Gloves", "Перчатки"),
+  armour("Boots", "Сапоги"),
+  armour("Shields", "Щиты"),
+  jewellery("Rings", "Кольца"),
+  jewellery("Amulets", "Амулеты"),
+  jewellery("Belts", "Пояса"),
+  jewellery("Quivers", "Колчаны"),
 ];
 
-const MOD_GROUPS = ["normal", "master", "essence", "corrupted"];
-const PLURAL_FORM = 3;
+const CARD_START = '<div class="col"><div class="d-flex border-top rounded">';
+const AFFIX_TYPES = { 1: "prefix", 2: "suffix" };
 
 export function pageData(html) {
   const view = parseModsView(html);
-  const mods = MOD_GROUPS.flatMap((group) => view?.[group] ?? []).map((mod) => ({
-    forms: affixForms(mod.Name),
-    lines: mod.str.split(/<br\s*\/?>/).map((line) => skeleton(decode(line))).filter(Boolean),
-  }));
+  if (view === undefined) return undefined;
+  const levels = baseLevels(html);
+  const icons = baseIcons(html);
   return {
-    bases: parseBases(html).map((base) => base.name),
-    className: decode(/<title>([^<]+?) - PoEDB/.exec(html)?.[1] ?? ""),
-    mods,
+    bases: parseBases(html).map((base) => ({ ...base, icon: icons.get(base.id), level: levels.get(base.id) ?? 1 })),
+    mods: view.normal
+      .filter((mod) => AFFIX_TYPES[mod.ModGenerationTypeID] !== undefined)
+      .map((mod) => ({
+        affix: AFFIX_TYPES[mod.ModGenerationTypeID],
+        family: mod.ModFamilyList.join("+"),
+        level: Number(mod.Level),
+        lines: modLines(mod.str),
+        name: decode(mod.Name),
+      })),
+    texts: baseImplicits(html),
   };
 }
 
-export function pluralForm(forms) {
-  return forms[PLURAL_FORM] ?? forms[0];
+function baseImplicits(html) {
+  return html
+    .split(CARD_START)
+    .slice(1)
+    .filter((card) => /class="whiteitem [^"]*"/.test(card))
+    .flatMap((card) => [...card.matchAll(/<div class="implicitMod">([\s\S]*?)<\/div>/g)].flatMap((match) => modLines(match[1])))
+    .filter((line) => !line.startsWith("["));
 }
 
-export function isPlural(baseName) {
-  return baseName.split(" ").some((word) => /[иы]$/.test(word));
+function modLines(html) {
+  return html
+    .split(/<br\s*\/?>/)
+    .map(decode)
+    .filter(Boolean);
 }
 
-function affixForms(template) {
-  const forms = [...template.matchAll(/\{([^}]*)\}/g)].map((m) => decode(m[1]));
-  return forms.length > 0 ? forms : [decode(template)];
+function weapon(page, name, hands) {
+  return { category: "weapon", hands, id: page.toLowerCase(), name, pages: [page] };
 }
 
-function skeleton(line) {
-  return line.replace(/\(\d+(?:\.\d+)?—\d+(?:\.\d+)?\)|\d+(?:\.\d+)?/g, "#");
+function armour(kind, name) {
+  return { category: "armour", id: kind.toLowerCase(), name, pages: ATTRIBUTES.map((attribute) => `${kind}_${attribute}`) };
+}
+
+function jewellery(page, name) {
+  return { category: "jewellery", id: page.toLowerCase(), name, pages: [page] };
 }

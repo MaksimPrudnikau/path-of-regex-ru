@@ -1,11 +1,13 @@
 import { makePersisted } from "@solid-primitives/storage";
-import { createMemo, createSignal, type ParentProps, type Signal } from "solid-js";
-import { createStore, type SetStoreFunction } from "solid-js/store";
+import { batch, createMemo, createSignal, type ParentProps, type Signal } from "solid-js";
+import { createStore, type SetStoreFunction, unwrap } from "solid-js/store";
 import { createProfileActions } from "~/components/profile";
-import { options } from "../data";
-import { buildVendorRegex } from "../regex/buildVendorRegex";
-import { parseVendorRegex } from "../regex/parseVendorRegex";
-import { initialVendorsState, VendorsContext, type VendorsStore } from "./context";
+import { vendorData } from "../data";
+import { buildVendorSearches } from "../regex-panel/buildVendorSearches";
+import { parseVendorRegex } from "../regex-panel/parseVendorRegex";
+import { emptyWindow, initialVendorsState, type VendorWindow, VendorsContext, type VendorsStore } from "./context";
+import { withDefaults } from "./savedProfile";
+import { duplicated } from "./windows";
 
 const STORAGE_KEY = "path-of-regex-vendors-profiles";
 
@@ -17,29 +19,41 @@ export function VendorsContextProvider(props: ParentProps) {
   const [currentName, setCurrentName] = makePersisted<string, Signal<string>>(createSignal("default"), {
     name: `${STORAGE_KEY}:current`,
   });
+  const [searchIndex, setSearchIndex] = createSignal(0);
 
-  const state = createMemo(() => ({ ...initialVendorsState(), ...profiles[currentName()] }));
-  const regex = createMemo(() => buildVendorRegex(state().selected, options));
-  const setSelected = (selected: string[]) => setProfiles(currentName(), { ...state(), selected });
-  const isSelected = (id: string) => state().selected.includes(id);
+  const state = createMemo(() => {
+    const saved = profiles[currentName()];
+    return withDefaults(saved && { selected: unwrap(saved.selected), windows: unwrap(saved.windows) });
+  });
+  const searches = createMemo(() => buildVendorSearches(state().windows, vendorData));
+  const currentSearch = createMemo(() => Math.max(0, Math.min(searchIndex(), searches().length - 1)));
+  const setWindows = (windows: VendorWindow[]) => setProfiles(currentName(), { windows });
 
   return (
     <VendorsContext.Provider
       value={{
         ...createProfileActions({ currentName, profiles, setCurrentName, setProfiles }, initialVendorsState),
+        addWindow: (patch) => setWindows([...state().windows, { ...emptyWindow(), ...patch }]),
         currentProfileName: currentName,
+        duplicateWindow: (id) => setWindows(duplicated(state().windows, id)),
         importRegex: (text) => {
-          const parsed = parseVendorRegex(text, options);
+          const parsed = parseVendorRegex(text, vendorData);
           if (parsed === undefined) return false;
-          setSelected(parsed);
+          batch(() => {
+            setSearchIndex(0);
+            setWindows(parsed.map((window) => ({ ...emptyWindow(), ...window })));
+          });
           return true;
         },
-        isSelected,
         profileNames: () => Object.keys(profiles),
-        regex,
-        reset: () => setSelected([]),
+        regex: () => searches()[currentSearch()] ?? "",
+        removeWindow: (id) => setWindows(state().windows.filter((window) => window.id !== id)),
+        reset: () => setWindows([]),
+        searches,
+        searchIndex: currentSearch,
+        setSearchIndex,
         state,
-        toggleOption: (id) => setSelected(isSelected(id) ? state().selected.filter((item) => item !== id) : [...state().selected, id]),
+        updateWindow: (id, patch) => setWindows(state().windows.map((window) => (window.id === id ? { ...window, ...patch } : window))),
       }}
     >
       {props.children}
@@ -47,4 +61,4 @@ export function VendorsContextProvider(props: ParentProps) {
   );
 }
 
-type Profiles = Record<string, VendorsStore>;
+type Profiles = Record<string, VendorsStore & { selected?: string[] }>;

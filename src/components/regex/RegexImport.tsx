@@ -26,14 +26,16 @@ export function RegexImport(props: Props) {
           if (importText(event.currentTarget.value)) event.currentTarget.value = "";
         }}
         onPaste={(event) => {
+          if (!importText(event.clipboardData?.getData("text") ?? "")) return;
           event.preventDefault();
-          importText(event.clipboardData?.getData("text") ?? "");
+          event.currentTarget.value = "";
         }}
         placeholder={props.placeholder ?? "Вставьте готовую строку поиска, и карточки подберутся сами"}
         type="text"
+        spellcheck={false}
       />
       <Show when={isFailed()}>
-        <span class="text-sm italic text-error">Не удалось разобрать строку. Вставьте строку поиска, скопированную с этого сайта.</span>
+        <span class="text-sm text-error" role="alert">Не удалось разобрать строку. Вставьте строку поиска, скопированную с этого сайта.</span>
       </Show>
     </div>
   );

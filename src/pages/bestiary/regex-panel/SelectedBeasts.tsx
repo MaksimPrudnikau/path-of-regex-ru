@@ -1,6 +1,5 @@
 import { createMemo, For, Show, useContext } from "solid-js";
 import { BestiaryContext } from "../context";
-import { BEAST_TONES } from "../beastTone";
 import { beastById } from "../data";
 
 export function SelectedBeasts() {
@@ -16,7 +15,7 @@ export function SelectedBeasts() {
           {(beast) => (
             <button
               aria-label={`Убрать ${beast.name}`}
-              class={`badge badge-soft gap-1 cursor-pointer hover:badge-outline ${BEAST_TONES[beast.color].badge}`}
+              class="badge badge-soft badge-error gap-1 cursor-pointer hover:badge-outline"
               onClick={() => toggleBeast(beast.id)}
               type="button"
             >

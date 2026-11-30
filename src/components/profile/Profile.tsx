@@ -5,7 +5,7 @@ import { ProfileButtons } from "./ProfileButtons";
 export function Profile(props: { controls: ProfileControls }) {
   return (
     <ProfileControlsContext.Provider value={props.controls}>
-      <div class={"row gap-4 items-center"}>
+      <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
         <span>Профиль</span>
         <ProfileDropdown />
         <ProfileButtons />

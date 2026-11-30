@@ -1,18 +1,30 @@
 import vendors from "@/data/vendors.json";
+import type { Affix, ItemCategory, VendorBase, VendorClass, VendorData, VendorMod } from "./types";
 
-export type VendorOption = {
-  id: string;
-  label: string;
-  regex: string;
+export type * from "./types";
+
+export const vendorData = vendors as VendorData;
+
+export const CATEGORY_LABELS: Record<ItemCategory, string> = {
+  weapon: "Оружие",
+  armour: "Броня",
+  jewellery: "Бижутерия",
 };
 
-export type VendorGroup = {
-  id: string;
-  title: string;
-  options: VendorOption[];
+export const AFFIX_LABELS: Record<Affix, string> = {
+  prefix: "Префикс",
+  suffix: "Суффикс",
 };
 
-export const SOCKET_GROUP_IDS = ["links3", "links2"];
+export const basesByClass = Map.groupBy(vendorData.bases, (base) => base.class);
+export const classById = new Map<string, VendorClass>(vendorData.classes.map((itemClass) => [itemClass.id, itemClass]));
+export const baseById = new Map<string, VendorBase>(vendorData.bases.map((base) => [base.id, base]));
+export const modById = new Map<string, VendorMod>(vendorData.mods.map((mod) => [mod.id, mod]));
 
-export const groups: VendorGroup[] = vendors.groups;
-export const options: VendorOption[] = groups.flatMap((group) => group.options);
+export function classIcon(classId: string): string {
+  return `/icons/vendors/${classId}.webp`;
+}
+
+export function baseIcon(baseId: string): string {
+  return `/icons/vendors/bases/${baseId}.webp`;
+}

@@ -5,11 +5,11 @@ import { Tab } from './Tab'
 
 export function Header() {
   return (
-    <header class={"w-full col gap-10 items-start mt-2"}>
+    <header class="mx-auto mt-2 flex w-full max-w-[90rem] flex-col gap-4 border-b border-base-content/10 pb-3 sm:gap-5">
       <div class={"flex w-full flex-wrap items-center justify-between gap-3"}>
-        <h1 class={"flex flex-wrap items-baseline gap-3"}>
+        <h1 class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xl! sm:text-2xl!">
           <A class={"link link-hover"} href={"/"}>
-            Path of Regex Ru (Русская версия){" "}
+            Path of Regex Ru{" "}
             <span class={"text-sm font-light text-gray-400 items-start"}>3.30</span>
           </A>
           <A class={"link link-hover text-sm text-primary"} href={"/changelog"} title={"Что нового"}>
@@ -18,7 +18,7 @@ export function Header() {
         </h1>
         <LeagueSelect />
       </div>
-      <div class={`flex gap-3 flex-wrap`}>
+      <nav aria-label="Разделы сайта" class="flex flex-wrap gap-1 sm:gap-2">
         <Tab icon={"vendors"}>Торговцы</Tab>
         <Tab icon={"maps"}>Карты</Tab>
         <Tab disabled icon={"items"}>
@@ -42,7 +42,7 @@ export function Header() {
         <Tab disabled icon={"jewels"}>
           Камни
         </Tab>
-      </div>
+      </nav>
     </header>
   );
 }

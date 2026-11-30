@@ -90,7 +90,10 @@ function menagerieEntries(): Entry[] {
 
 function scenarios(): Scenario[] {
   const single = beasts.map((beast) => ({ selected: [beast.id], title: `зверь ${beast.name}` }));
-  const byRecipe = recipes.map((recipe) => ({ selected: recipe.beasts, title: `рецепт «${recipe.title}»` }));
+  const byRecipe = recipes.filter((recipe) => recipe.beasts.length > 0).map((recipe) => ({
+    selected: recipe.beasts,
+    title: `рецепт «${recipe.title}»`,
+  }));
   const random = Array.from({ length: RANDOM_SCENARIOS }, (_, index) => ({
     selected: randomSelection(),
     title: `случайный выбор #${index + 1}`,

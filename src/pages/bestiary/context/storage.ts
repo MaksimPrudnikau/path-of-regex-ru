@@ -1,4 +1,5 @@
 import { type BestiaryStore, initialBestiaryState } from "./context";
+import { beastById, families, groups } from "../data";
 
 export const DEFAULT_PROFILE = "default";
 
@@ -30,8 +31,25 @@ export function writeSavedProfiles(serialized: string) {
 
 function withDefaults(profiles: Record<string, unknown>): Record<string, BestiaryStore> {
   return Object.fromEntries(
-    Object.entries(profiles).map(([name, profile]) => [name, { ...initialBestiaryState(), ...(isRecord(profile) ? profile : {}) }]),
+    Object.entries(profiles).map(([name, profile]) => {
+      const { colors: _colors, ...fields } = isRecord(profile) ? profile : {};
+      const state = { ...initialBestiaryState(), ...fields };
+      const selection = isRecord(fields.listSelection) ? fields.listSelection : {};
+      const excluded = knownBeastIds(selection.exclude);
+      return [name, {
+        ...state,
+        family: families.includes(state.family) ? state.family : "",
+        group: groups.includes(state.group) ? state.group : "",
+        listMatchMode: fields.listMatchMode === "all" ? "all" : "any",
+        listSelection: { exclude: excluded, include: knownBeastIds(selection.include).filter((id) => !excluded.includes(id)) },
+        selected: knownBeastIds(state.selected),
+      }];
+    }),
   );
+}
+
+function knownBeastIds(ids: unknown): string[] {
+  return Array.isArray(ids) ? ids.filter((id) => beastById.has(id)) : [];
 }
 
 function readObject(key: string): Record<string, unknown> | null {

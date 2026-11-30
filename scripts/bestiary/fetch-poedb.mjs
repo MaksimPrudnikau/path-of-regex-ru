@@ -1,10 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { fetchBeastPrices, fetchLeagues } from "../../src/pages/bestiary/price/ninja.ts";
 import { CORPUS_FILE, corpusNames, saveBestiary, shortestUniqueRegex } from "./lib.mjs";
 import { bestiaryModNames, fetchPage, monsterNames, parseBeast, parseRecipes, poedbUrl, recipeBeastIds } from "./poedb.mjs";
 
-const recipeRows = recipeBeastIds(await fetchPoedb("Bestiary_Recipe", { lang: "us" })).filter((ids) => ids.length > 0);
-const recipes = [];
+const recipeRows = recipeBeastIds(await fetchPoedb("Bestiary_Recipe", "us"));
+const recipes = parseRecipes(await fetchPoedb("Bestiary_Recipe")).filter((recipe) => recipe.beasts.length === 0);
 const beasts = new Map();
 
 for (let index = 0; index < redBeastIds().length; index++) {
@@ -15,25 +14,8 @@ for (let index = 0; index < redBeastIds().length; index++) {
 }
 
 if (recipes.length < recipeRows.length) {
-  fail(`на русских страницах зверей ${recipes.length} рецептов, а в английском списке рецептов со зверями ${recipeRows.length}`);
+  fail(`на русских страницах ${recipes.length} рецептов, а в английском списке ${recipeRows.length}`);
 }
-
-const ninjaIds = new Set();
-for (const league of await fetchLeagues()) {
-  for (const { id } of await fetchBeastPrices(league)) ninjaIds.add(id);
-}
-
-const missing = [];
-for (const id of ninjaIds) {
-  if (beasts.has(id)) continue;
-  const html = await fetchPoedb(id, { optional: true });
-  if (html === undefined) {
-    missing.push(id);
-    continue;
-  }
-  beasts.set(id, { ...parseBeast(html), color: "yellow", id });
-}
-if (missing.length > 0) console.error(`[bestiary:fetch] на poedb нет страниц зверей с poe.ninja, они пропущены: ${missing.join(", ")}`);
 
 const incomplete = [...beasts.values()].filter((beast) => !beast.name || !beast.group || !beast.family);
 if (incomplete.length > 0) fail(`у зверей нет имени, группы или семейства: ${incomplete.map((beast) => beast.id).join(", ")}`);
@@ -49,11 +31,10 @@ writeFileSync(CORPUS_FILE, `${JSON.stringify(corpus, null, 1)}\n`);
 const list = [...beasts.values()];
 const names = corpusNames(corpus, list);
 for (const beast of list) beast.regex = shortestUniqueRegex(beast.name, names);
-list.sort((a, b) => a.color.localeCompare(b.color) || a.family.localeCompare(b.family, "ru") || a.name.localeCompare(b.name, "ru"));
+list.sort((a, b) => a.family.localeCompare(b.family, "ru") || a.name.localeCompare(b.name, "ru"));
 saveBestiary({ beasts: list, recipes });
 
-const yellow = list.filter((beast) => beast.color === "yellow").length;
-console.log(`зверей: ${list.length} (красных ${list.length - yellow}, жёлтых ${yellow}), рецептов: ${recipes.length}, имён в эталоне: ${names.size}`);
+console.log(`красных зверей: ${list.length}, рецептов: ${recipes.length}, имён в эталоне: ${names.size}`);
 
 function redBeastIds() {
   return [...new Set([...recipeRows.flat(), ...recipes.flatMap((recipe) => recipe.beasts)])];
@@ -67,10 +48,9 @@ function mergeRecipes(target, found) {
   return target;
 }
 
-async function fetchPoedb(slug, options = {}) {
-  const body = await fetchPage(poedbUrl(slug, options.lang));
+async function fetchPoedb(slug, lang) {
+  const body = await fetchPage(poedbUrl(slug, lang));
   if (typeof body === "string") return body;
-  if (options.optional) return undefined;
   fail(body.error);
 }
 

@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import { fetchOverview } from "../../src/pages/fragments/price/ninja.ts";
 import { NINJA_TYPES, TABS } from "../../src/pages/fragments/tabs.ts";
 import { fetchLeagues } from "../../src/pages/bestiary/price/ninja.ts";
-import { decode, fetchPage, poedbUrl } from "../bestiary/poedb.mjs";
+import { decodeName, fetchPage, localizedItemName, poedbUrl } from "../bestiary/poedb.mjs";
 import { assignRegexes, saveFragments, saveTexts } from "./lib.mjs";
 
 const found = new Map();
@@ -20,10 +20,10 @@ const texts = {};
 const missing = [];
 for (const entry of found.values()) {
   const html = await fetchPage(poedbUrl(entry.englishName.replaceAll(" ", "_")));
-  const name = typeof html === "string" ? /<title>([^<]+?) - PoEDB/.exec(html)?.[1] : undefined;
-  if (name === undefined) missing.push(entry.englishName);
+  const name = typeof html === "string" ? fragmentName(html) : "";
+  if (!name) missing.push(entry.englishName);
   else {
-    items.push({ icon: entry.icon, id: entry.id, name: decodeEntities(name), tab: entry.tab });
+    items.push({ icon: entry.icon, id: entry.id, name, tab: entry.tab });
     texts[entry.id] = popupLines(html);
   }
 }
@@ -39,8 +39,9 @@ saveTexts(texts);
 saveFragments({ items });
 console.log(`предметов: ${items.length}`);
 
-function decodeEntities(text) {
-  return text.replaceAll("&#39;", "'").replaceAll("&#039;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&").trim();
+function fragmentName(html) {
+  const name = decodeName(/<span data-tabname="([^"<]+)<small>/.exec(html)?.[1] ?? "");
+  return /[а-яё]/i.test(name) ? name : localizedItemName(html);
 }
 
 function popupLines(html) {
@@ -49,7 +50,7 @@ function popupLines(html) {
   const lines = popup
     .replace(/<\/div>|<br\s*\/?>/g, "\n")
     .split("\n")
-    .map(decode)
+    .map(decodeName)
     .filter((line) => /[а-яё]/i.test(line));
   return lines.slice(1);
 }

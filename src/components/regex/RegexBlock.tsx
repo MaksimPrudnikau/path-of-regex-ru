@@ -27,7 +27,7 @@ export function RegexBlock(props: Props) {
       <div class="card-body gap-3 p-5">
         <div class="col gap-2">
           <h2
-            class="w-full min-h-12 overflow-x-auto wrap-break-word select-all"
+            class="w-full min-w-0 min-h-12 wrap-anywhere select-all"
             classList={{ "text-primary": isCopied() && !hasError(), "text-error": hasError() }}
           >
             <Show when={props.regex() !== ""} fallback={<span class="text-base font-normal text-base-content/50">{props.emptyHint}</span>}>

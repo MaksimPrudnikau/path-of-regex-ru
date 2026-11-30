@@ -8,7 +8,3 @@ export type LeagueControls = {
 };
 
 export const LeagueContext = createContext<LeagueControls>({} as unknown as LeagueControls);
-
-export function isPermanentLeague(name: string): boolean {
-  return name === "Standard" || name === "Hardcore";
-}

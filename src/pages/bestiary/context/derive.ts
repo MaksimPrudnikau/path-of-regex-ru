@@ -6,13 +6,8 @@ export function sortByPrice(list: Beast[], prices: League["prices"]): Beast[] {
   return list.toSorted((a, b) => (prices[b.id] ?? -1) - (prices[a.id] ?? -1) || a.name.localeCompare(b.name, "ru"));
 }
 
-export function beastsOfLeague(list: Beast[], isPermanentLeague: boolean): Beast[] {
-  return isPermanentLeague ? list : list.filter((beast) => beast.color === "red");
-}
-
 export function matchesFilters(beast: Beast, state: BestiaryStore): boolean {
   return (
-    state.colors.includes(beast.color) &&
     (state.group === "" || beast.group === state.group) &&
     (state.family === "" || beast.family === state.family)
   );

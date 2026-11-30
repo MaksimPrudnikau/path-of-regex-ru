@@ -26,7 +26,7 @@
     "regex:fetch": "node scripts/map-regex/fetch-poedb.mjs",
     "regex:check": "node scripts/map-regex/check.mjs",
     "regex:simulate": "tsx scripts/map-regex/simulate.ts",
-    "bestiary:fetch": "tsx scripts/bestiary/fetch-poedb.mjs",
+    "bestiary:fetch": "node scripts/bestiary/fetch-poedb.mjs",
     "bestiary:prices": "tsx scripts/bestiary/prices.ts",
     "bestiary:check": "node scripts/bestiary/check.mjs",
     "bestiary:simulate": "tsx scripts/bestiary/simulate.ts",

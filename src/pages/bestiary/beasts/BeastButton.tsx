@@ -1,7 +1,6 @@
 import { createMemo, Show, useContext } from "solid-js";
 import { BestiaryContext } from "../context";
 import { type Beast, recipeLabel, recipesOf } from "../data";
-import { BEAST_TONES } from "../beastTone";
 import { CURRENCIES, formatPrice } from "~/components/price/currency";
 
 type Props = {
@@ -17,7 +16,7 @@ export function BeastButton(props: Props) {
   return (
     <button
       aria-pressed={isActive()}
-      class={`btn btn-sm h-12 gap-2 text-left ${BEAST_TONES[props.beast.color].button}`}
+      class="btn btn-sm btn-error h-12 gap-2 text-left"
       classList={{ "btn-soft": !isActive() }}
       onClick={() => toggleBeast(props.beast.id)}
       title={[props.beast.group, usage()].filter(Boolean).join("\n")}
