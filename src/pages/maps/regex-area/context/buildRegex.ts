@@ -9,7 +9,7 @@ import {
   generateModRangeRegex,
 } from './regex-builders/modRange.builder'
 
-export const buildRegex = (store: MapsStore): string => {
+export const buildRegex = (store: MapsStore, regexById?: ReadonlyMap<number, string>): string => {
   const {
     positiveMods,
     negativeMods,
@@ -35,11 +35,13 @@ export const buildRegex = (store: MapsStore): string => {
     includeCorruptedMapsType,
     positiveModsType,
   } = store;
+  const getRegex = ({ id, regex }: MapsStore["positiveMods"][number]) =>
+    regexById?.get(id) ?? regex;
   const positive = positiveMods
-    .map((x) => x.regex)
+    .map(getRegex)
     .join(positiveModsType === PositiveModsType.Any ? "|" : `" "`);
 
-  const negative = negativeMods.map((x) => x.regex).join("|");
+  const negative = negativeMods.map(getRegex).join("|");
 
   const resultArray: string[] = [];
 

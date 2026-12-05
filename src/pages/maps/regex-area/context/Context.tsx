@@ -1,7 +1,10 @@
 import { createMemo, createSignal, type ParentProps, useContext } from "solid-js";
+import { mapMods } from "~/api";
 import { MapsProfileContext } from "~/pages/maps/context";
 import { buildRegex } from "./buildRegex";
 import { RegexAreaContext } from "./regexAreaContext";
+
+const regexById = new Map(mapMods.map(({ id, regex }) => [id, regex]));
 
 export function RegexAreaContextProvider(props: ParentProps) {
   const { currentProfile } = useContext(MapsProfileContext);
@@ -10,7 +13,7 @@ export function RegexAreaContextProvider(props: ParentProps) {
 
   const regex = createMemo((): string => {
     try {
-      const newRegex = buildRegex(currentProfile());
+      const newRegex = buildRegex(currentProfile(), regexById);
       setPrevRegex(newRegex);
       setErrorMessage();
       return newRegex;
