@@ -12,6 +12,20 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    version: "1.5.3",
+    date: "2026-12-16",
+    changes: [
+      () => (
+        <>
+          На странице <PageLink href="/maps" icon="maps">карт</PageLink> исправлены 32 шаблона поиска.
+          Фильтры теперь различают похожие моды обычных карт и <GameEntity icon="maps" tone="text-error">T17</GameEntity>
+          {" "}даже при одинаковых значениях
+        </>
+      ),
+      "Добавлен фильтр «Область населена ваал»",
+    ],
+  },
+  {
     version: "1.5.2",
     date: "2026-12-05",
     changes: [
