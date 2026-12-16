@@ -40,23 +40,15 @@ for (const tier of TIERS) {
   if (!res.ok) throw new Error(`poedb ${tier}: HTTP ${res.status}`);
   const data = extractModsView(await res.text());
 
+  for (const group of GROUPS) {
+    if (!data[group]?.length) throw new Error(`Нет модов ${tier}/${group}`);
+  }
   for (const [group, list] of Object.entries(data)) {
     if (!GROUPS.has(group) || !Array.isArray(list)) continue;
     for (const mod of list) {
       const text = clean(mod.str);
-      // В игре на предмете одно число, а poedb иногда показывает диапазон "(25—30)" —
-      // сохраняем оба крайних значения как отдельные варианты.
-      const range = /\((-?\d+)\s*[—-]\s*(-?\d+)\)/g;
-      const variants = range.test(text)
-        ? [text.replace(range, "$1"), text.replace(range, "$2")]
-        : [text];
-      for (const variant of variants) {
-        const lines = variant
-          .split("\n")
-          .map((l) => l.trim())
-          .filter(Boolean);
-        mods.push({ tier, group, family: mod.ModFamilyList, lines });
-      }
+      const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+      mods.push({ tier, group, family: mod.ModFamilyList, lines });
     }
   }
 }

@@ -57,11 +57,27 @@ export const skeleton = (s) =>
     .trim();
 
 // Строки без латиницы — латиницей poedb показывает скрытые служебные статы.
-const visible = (lines) => lines.filter((l) => !HIDDEN.test(l) && !/[a-z]/i.test(l));
+export const visible = (lines) => lines.filter((l) => !HIDDEN.test(l) && !/[a-z]/i.test(l));
 const keyOf = (lines) => [...new Set(lines.map(skeleton))].sort().join(" || ");
 
 export function loadPoedb() {
-  return JSON.parse(readFileSync(new URL("./data/poedb-map-mods.json", import.meta.url), "utf8"));
+  const data = JSON.parse(readFileSync(new URL("./data/poedb-map-mods.json", import.meta.url), "utf8"));
+  return data.flatMap((mod) => expandRanges(mod.lines).map((lines) => ({ ...mod, lines })));
+}
+
+// Все целые значения и их сочетания, включая отрицательные диапазоны.
+function expandRanges(lines) {
+  const range = /\((-?\d+)\s*[—-]\s*(-?\d+)\)/;
+  const index = lines.findIndex((line) => range.test(line));
+  if (index < 0) return [lines];
+  const [, a, b] = lines[index].match(range);
+  const variants = [];
+  for (let n = Math.min(+a, +b); n <= Math.max(+a, +b); n++) {
+    const next = lines.slice();
+    next[index] = next[index].replace(range, String(n));
+    variants.push(...expandRanges(next));
+  }
+  return variants;
 }
 
 /**
@@ -70,82 +86,47 @@ export function loadPoedb() {
  */
 export function matchMods(dbMods, poedb) {
   const byKey = new Map();
-  for (const mod of poedb.filter((m) => m.group === "normal")) {
+  for (const mod of poedb) {
     const key = keyOf(visible(mod.lines));
     if (!key) continue;
     if (!byKey.has(key)) byKey.set(key, []);
     byKey.get(key).push(mod);
   }
 
+  const uberKeys = new Set(dbMods.filter((m) => m.rank >= 700).map((m) => {
+    const key = keyOf(visible(m.name.split(" · ")));
+    return ALIASES[key] ?? key;
+  }));
   const matched = [];
   const missing = [];
   for (const mod of dbMods) {
     const lines = mod.name.split(" · ").filter((l) => !HIDDEN.test(l));
     const key = keyOf(lines);
-    const hit = byKey.get(ALIASES[key] ?? key);
-    if (!hit) {
+    const target = ALIASES[key] ?? key;
+    // Без отдельного фильтра T17 обычный фильтр охватывает все тиры.
+    const sources = (byKey.get(target) ?? []).filter((m) =>
+      !uberKeys.has(target) || (m.tier === "uber") === (mod.rank >= 700)
+    );
+    if (!sources.length) {
       missing.push(mod);
       continue;
     }
-    // T17 и обычный мод часто имеют одинаковый текст и отличаются только значениями —
-    // оставляем варианты, значения которых попадают в диапазоны из названия мода.
-    const inRange = hit.filter((m) => valuesFit(lines, visible(m.lines)));
-    const sources = inRange.length ? inRange : hit;
     matched.push({ ...mod, variants: sources.map((m) => visible(m.lines)), sources });
   }
   return { matched, missing };
 }
 
-// Числа строки: "(20-40)" → [20, 40], "15" → [15, 15]; знаки не учитываются.
-const ranges = (line) =>
-  [...line.matchAll(/\((\d+)\s*-\s*(\d+)\)|(\d+)/g)].map(([, a, b, n]) =>
-    n ? [+n, +n] : [Math.min(+a, +b), Math.max(+a, +b)],
-  );
-
-function valuesFit(nameLines, variantLines) {
-  return nameLines.every((nameLine) => {
-    const line = variantLines.find((l) => skeleton(l) === skeleton(nameLine));
-    if (!line) return true;
-    const expected = ranges(nameLine);
-    const actual = ranges(line).map(([n]) => n);
-    return actual.every((n, i) => !expected[i] || (n >= expected[i][0] && n <= expected[i][1]));
-  });
+export function mapText(mod, joiner, level) {
+  return [level, "Уровень предмета: 85", ...visible(mod.lines)].join(joiner);
 }
 
-/**
- * Текст, который regex мода не должен находить.
- * strict — запрещены строки всех других модов; иначе разрешены строки, совпадающие с нашими
- * (например, T17-мод включает строку обычного мода целиком — их не различить).
- */
-export function forbiddenCorpus(mod, poedb, strict) {
-  const own = new Set(mod.variants.flat().map(skeleton));
-  const ownSources = new Set(mod.sources);
-  const all = poedb.filter((m) => !ownSources.has(m));
-  const lines = all
-    .flatMap((m) => m.lines)
-    .filter((l) => !/[a-z]/i.test(l))
-    .filter((l) => strict || !own.has(skeleton(l)));
-
-  const corpus = [...new Set([...lines, ...SERVICE_LINES])].map(lc);
-
-  // Стыки соседних строк: если игра склеивает строки через пробел/перенос,
-  // regex с пробелом может поймать конец одной строки и начало другой.
-  const tails = [...new Set(corpus.map((l) => l.slice(-12)))];
-  const heads = [...new Set(corpus.map((l) => l.slice(0, 12)))];
-  for (const t of tails) for (const h of heads) corpus.push(`${t} ${h}`, `${t}\n${h}`);
-  return corpus;
+export function levels(tier) {
+  const n = { low: 1, mid: 6, top: 16, uber: 17 }[tier];
+  return [`Ур. ${n}`, `Ур. карты: ${n}`, `Уровень карты: ${n}`];
 }
 
-// Неизвестно наверняка, учитывает ли поиск в игре регистр, поэтому regex должен работать в обоих режимах:
-// свой мод находить с учётом регистра (тогда найдёт и без учёта), а чужой текст не задевать без учёта
-// регистра (тогда не заденет и с учётом).
-export const toRegExp = (regex) => new RegExp(regex, "i");
-export const toCaseSensitiveRegExp = (regex) => new RegExp(regex);
-
-/** Regex находит мод на карте любого тира. */
-export const matchesMod = (re, mod) => mod.variants.every((lines) => lines.some((l) => re.test(l)));
-
-export const hits = (re, corpus) => corpus.filter((l) => re.test(l));
+const toCaseSensitiveRegExp = (regex) => new RegExp(regex);
+const matchesMod = (re, mod) => mod.variants.every((lines) => lines.some((l) => re.test(l)));
 
 /**
  * Кандидаты в regex мода — подстроки его реального текста, от коротких к длинным.
@@ -155,7 +136,7 @@ export const hits = (re, corpus) => corpus.filter((l) => re.test(l));
 export function candidates(mod, literal = false) {
   const DIGITS = "\u0001";
   const set = new Set();
-  for (const line of mod.variants.flat()) {
+  for (const line of new Set(mod.variants.flat())) {
     const s = literal ? line : line.replace(/\d+/g, DIGITS);
     for (let len = 3; len <= 20; len++) {
       for (let i = 0; i + len <= s.length; i++) {
@@ -176,27 +157,41 @@ export function candidates(mod, literal = false) {
     .sort((a, b) => score(a) - score(b) || a.localeCompare(b));
 }
 
-/** Проверяет текущий regex мода и при необходимости подбирает новый. */
-export function checkMod(mod, poedb) {
-  const strict = forbiddenCorpus(mod, poedb, true);
-  const relaxed = forbiddenCorpus(mod, poedb, false);
-  const re = toRegExp(mod.regex);
+// Матрица «фильтр × вариант PoEDB». Сохраняем границы модов и порядок строк.
+export function buildCorpus(poedb) {
+  return poedb.map((source) => ({
+    source,
+    texts: levels(source.tier).flatMap((level) =>
+      [" ", "\n"].map((joiner) => mapText(source, joiner, level))
+    ),
+  }));
+}
 
+export function checkMod(mod, corpus) {
+  const own = new Set(mod.sources);
+  const foreign = corpus.filter(({ source }) => !own.has(source));
+  const service = [...SERVICE_LINES, ...corpus.flatMap(({ source }) =>
+    source.lines.filter((line) => HIDDEN.test(line))
+  )];
   const problems = [];
-  if (!matchesMod(re, mod)) problems.push("не находит свой мод в игре");
-  else if (!matchesMod(toCaseSensitiveRegExp(mod.regex), mod)) problems.push("не находит свой мод с учётом регистра");
-  const foreign = hits(re, relaxed);
-  if (foreign.length) problems.push(`ловит чужой текст: ${foreign.slice(0, 2).map((l) => JSON.stringify(l.slice(0, 60))).join(", ")}`);
-
-  const list = candidates(mod);
-  const clean = (corpus) => (c) => !hits(toRegExp(c), corpus).length;
-  const best =
-    list.find(clean(strict)) ?? candidates(mod, true).find(clean(strict)) ?? list.find(clean(relaxed));
-
-  // Текущий regex корректен, но ловит и T17/обычный аналог, хотя есть точнее
-  if (!problems.length && hits(re, strict).length && best && !hits(toRegExp(best), strict).length) {
-    problems.push("ловит T17/обычный аналог, есть точнее");
+  try {
+    const exact = new RegExp(mod.regex, "m");
+    const insensitive = new RegExp(mod.regex, "im");
+    const missed = corpus.find(({ source, texts }) => own.has(source) && texts.some((s) => !exact.test(s)));
+    if (missed) problems.push("пропуск: " + visible(missed.source.lines).join(" / "));
+    const hit = foreign.find(({ texts }) => texts.some((s) => insensitive.test(s)));
+    if (hit) problems.push("чужой мод: " + visible(hit.source.lines).join(" / "));
+    const line = service.find((s) => insensitive.test(s));
+    if (line) problems.push("служебный текст: " + line);
+    if (/[|"]/.test(mod.regex)) problems.push("разделитель поисковых термов");
+  } catch (error) {
+    problems.push(error.message);
   }
+  if (!problems.length) return { problems };
 
-  return { problems, suggestion: problems.length ? best : mod.regex };
+  const clean = (candidate) => {
+    const re = new RegExp(candidate, "im");
+    return !service.some((s) => re.test(s)) && !foreign.some(({ texts }) => texts.some((s) => re.test(s)));
+  };
+  return { problems, suggestion: candidates(mod).find(clean) ?? candidates(mod, true).find(clean) };
 }

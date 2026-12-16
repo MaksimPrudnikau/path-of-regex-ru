@@ -5,7 +5,7 @@
 //   node scripts/map-regex/check.mjs --file mods.json — моды из JSON вместо БД
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { checkMod, loadPoedb, matchMods } from "./lib.mjs";
+import { buildCorpus, checkMod, loadPoedb, matchMods } from "./lib.mjs";
 
 export const DB_PATH = new URL("../../data/maps.sqlite", import.meta.url).pathname;
 
@@ -28,12 +28,29 @@ const { matched, missing } = matchMods(loadDbMods(), poedb);
 
 let errors = 0;
 const fixes = [];
+const corpus = buildCorpus(poedb);
+const covered = new Set();
+for (const mod of matched) {
+  for (const source of mod.sources) {
+    if (covered.has(source)) {
+      errors++;
+      console.log("Несколько фильтров для", source.family, source.tier);
+    }
+    covered.add(source);
+  }
+}
+for (const source of poedb) {
+  if (!covered.has(source)) {
+    errors++;
+    console.log("Нет фильтра для", source.family, source.tier);
+  }
+}
 for (const mod of missing) {
   errors++;
   console.log(`#${mod.id} "${mod.regex}" — мод не найден на poedb: ${mod.name}`);
 }
 for (const mod of matched) {
-  const { problems, suggestion } = checkMod(mod, poedb);
+  const { problems, suggestion } = checkMod(mod, corpus);
   if (!problems.length) continue;
   errors++;
   console.log(`#${mod.id} "${mod.regex}" -> ${suggestion ? `"${suggestion}"` : "???"}  [${problems.join("; ")}]  ${mod.name}`);
